@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="js/firebase-config.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -21,80 +21,75 @@
   <style>
     .fatwa-detail-section { padding: 3rem 0 5rem; }
     .fatwa-detail-card {
-      max-width: 1080px; margin: 0 auto; background: var(--white);
+      max-width: 800px; margin: 0 auto; background: var(--white);
       border-radius: var(--radius-lg); border: 1px solid var(--border);
-      box-shadow: var(--shadow); padding: 2.5rem 3rem 3rem;
+      padding: 48px 56px;
     }
     @media (max-width: 640px) { .fatwa-detail-card { padding: 1.75rem 1.25rem 2.25rem; } }
     .fatwa-back-link {
-      display: inline-flex; align-items: center; gap: .4rem; color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted);
       font-size: .85rem; font-weight: 600; margin-bottom: 1.25rem;
     }
     .fatwa-back-link:hover { color: var(--gold-dark); }
-    .fatwa-detail-title { font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--navy); margin-bottom: 2rem; line-height: 1.3; }
+    .fatwa-detail-title { font-size: clamp(1.625rem, 3.5vw, 2.25rem); font-weight: 600; color: var(--navy); margin-bottom: 32px; line-height: 1.25; text-wrap: balance; }
     .fatwa-detail-date { font-size: .82rem; color: var(--text-muted); margin: 0; }
 
-    .fatwa-cat-badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .75rem; border-radius: 50px; }
+    .fatwa-cat-badge { display: inline-flex; align-items: center; gap: 0.25rem; font-size: .82rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 6px; }
 
-    .fatwa-question-box { background: var(--white); border: 1px solid var(--border); border-left: 6px solid var(--gold); border-radius: 8px; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
-    .question-label { display: inline-flex; align-items: center; gap: .5rem; background: var(--navy); border: 1px solid var(--navy); color: var(--gold-light); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .85rem; border-radius: 50px; margin-bottom: 1rem; }
-    .fatwa-question-text { color: var(--navy); font-size: 1.05rem; line-height: 1.8; margin: 0; }
-    .answer-label { display: inline-flex; align-items: center; gap: .5rem; background: rgba(176,141,59,.12); border: 1px solid rgba(176,141,59,.3); color: var(--gold-dark); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .85rem; border-radius: 50px; margin-bottom: 1.25rem; }
-    .fatwa-answer-arabic { text-align: center; direction: rtl; color: var(--gold-dark); font-weight: 700; margin: 0 0 1.5rem; }
-    .fatwa-answer-body { font-size: .97rem; line-height: 1.9; color: #444; }
-    .fatwa-answer-body p { margin-bottom: 1.1rem; }
-    .fatwa-answer-body strong { font-weight: 700; color: var(--navy); }
+    .fatwa-question-box { background: var(--off-white); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 40px; }
+    .question-label { display: block; color: var(--gold-dark); font-size: 0.9375rem; font-weight: 600; margin-bottom: 8px; }
+    .fatwa-question-text { color: var(--navy); font-size: 1.125rem; line-height: 1.75; margin: 0; }
+    .answer-label { display: block; color: var(--gold-dark); font-size: 0.9375rem; font-weight: 600; margin-bottom: 16px; }
+    .fatwa-answer-arabic { font-family: 'Amiri', serif; font-size: 1.625rem; line-height: 2; text-align: center; direction: rtl; color: var(--navy); margin: 0 0 24px; }
+    .fatwa-answer-body { font-size: 1.125rem; line-height: 1.8; color: var(--text-body); }
+    .fatwa-answer-body p { margin-bottom: 1rem; }
+    .fatwa-answer-body strong { font-weight: 600; color: var(--navy); }
     .fatwa-answer-body u { text-decoration: underline; }
-    .refs-heading { font-size: .88rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #888; margin: 1.75rem 0 .85rem; padding-top: 1.5rem; border-top: 2px solid #eee; }
-    .refs-heading i { color: var(--gold); margin-right: .4rem; }
-    .refs-body { font-family: 'Amiri', serif; font-size: 1.15rem; line-height: 2; color: #1a1a1a; }
+    .refs-heading { font-size: 1rem; font-weight: 600; color: var(--navy); margin: 32px 0 12px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .refs-heading i { color: var(--gold); margin-right: 0.5rem; }
+    .refs-body { font-family: 'Amiri', serif; font-size: 1.3125rem; line-height: 2.1; color: var(--text-body); overflow-wrap: anywhere; }
 
-    .fatwa-closing { margin-top: 2.5rem; border-top: 2px solid #eee; padding-top: 2rem; }
-    .allah-knows-best { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: var(--navy); margin-bottom: 1.75rem; display: flex; align-items: center; gap: .6rem; }
-    .allah-knows-best::before { content: ''; display: inline-block; width: 4px; height: 1.2em; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+    .fatwa-closing { margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+    .allah-knows-best { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.5rem; }
     .attribution-list { display: flex; flex-direction: column; gap: 1rem; }
-    .attr-role { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #888; margin-bottom: .15rem; }
-    .attr-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); font-weight: 600; margin-bottom: .1rem; }
-    .attr-title { font-size: .83rem; color: #555; }
+    .attr-role { font-size: 0.875rem; color: var(--text-muted); }
+    .attr-name { font-size: 1.0625rem; color: var(--navy); font-weight: 600; }
+    .attr-title { font-size: 0.9375rem; color: var(--text-muted); }
     .fatwa-meta-footer {
-      display: flex; align-items: center; flex-wrap: wrap; gap: .85rem;
-      margin-top: 2rem; padding-top: 1.75rem; border-top: 2px solid #eee;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border);
     }
 
     .fatwa-not-found { text-align: center; padding: 4rem 1rem; }
-    .fatwa-not-found i { font-size: 2.5rem; color: var(--border); margin-bottom: 1rem; display: block; }
+    .fatwa-not-found > i { font-size: 2.5rem; color: var(--border); margin-bottom: 1rem; display: block; }
 
-    .fatwa-share { display: flex; gap: .6rem; margin-top: 2.5rem; }
-    .fatwa-share a, .fatwa-share button { background: var(--off-white); border: 1px solid var(--border); color: var(--text-muted); padding: .5rem 1rem; border-radius: 50px; font-size: .8rem; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+    .fatwa-share { display: flex; gap: 0.5rem; margin-top: 2.5rem; }
+    .fatwa-share a, .fatwa-share button { background: var(--off-white); border: 1px solid var(--border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 6px; font-size: .8rem; font-weight: 600; font-family: var(--serif); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
     .fatwa-share a:hover, .fatwa-share button:hover { border-color: var(--gold); color: var(--gold-dark); }
 
     /* ---- Serial number + prev/next navigation (bottom of every fatwa page) ---- */
     .fatwa-serial-line {
-      text-align: center; font-size: .78rem; font-weight: 600; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--text-muted); margin: 3rem auto 1rem; max-width: 1080px;
+      text-align: center; font-size: .78rem; font-weight: 600;
+ color: var(--text-muted); margin: 3rem auto 1rem; max-width: 800px;
     }
     .fatwa-serial-line span { color: var(--navy); }
     .fatwa-pager {
-      max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
     }
     @media (max-width: 640px) { .fatwa-pager { grid-template-columns: 1fr; } }
     .fatwa-pager-link, .fatwa-pager-empty {
-      display: flex; align-items: center; gap: .85rem; background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 1.1rem 1.3rem; transition: var(--transition); min-height: 76px;
+      display: flex; align-items: center; gap: 0.75rem; background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1rem 1.25rem; transition: var(--transition); min-height: 76px;
     }
-    .fatwa-pager-link:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .fatwa-pager-link:hover { border-color: var(--gold); box-shadow: var(--shadow); }
     .fatwa-pager-empty { opacity: .4; }
     .fatwa-pager-next { justify-content: flex-end; text-align: right; }
     .fatwa-pager-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); color: var(--gold-dark); display: flex; align-items: center; justify-content: center; font-size: .85rem; }
     .fatwa-pager-text { min-width: 0; }
-    .fatwa-pager-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: .2rem; }
+    .fatwa-pager-label { font-size: .68rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
     .fatwa-pager-title { font-size: .9rem; font-weight: 600; color: var(--navy); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-
-    /* Fatwa page typography: Times New Roman, 12pt, throughout (icons excluded) */
-    .fatwa-detail-section, .fatwa-detail-section *:not(i) {
-      font-family: 'Times New Roman', Times, serif !important;
-      font-size: 12pt !important;
-    }
+    .fatwa-number { font-size: 1.5rem; line-height: 1; margin-bottom: 12px; }
+    .fatwa-answer-body .ar-line, .fatwa-question-text .ar-line { font-size: 1.25em; line-height: 2.1; }
   </style>
 </head>
 <body>
@@ -154,6 +149,8 @@
   // ── Serial number + prev/next, using the same canonical (oldest-first) order as the cards ──
   function renderPager(ordered, index) {
     const total = ordered.length;
+    const numberEl = document.getElementById('fatwa-number');
+    if (numberEl) numberEl.textContent = `No. ${index + 1}`;
     document.getElementById('fatwa-serial-line').innerHTML =
       `Fatwā <span>No. ${index + 1}</span> of <span>${total}</span>`;
     document.getElementById('fatwa-serial-line').style.display = 'block';
@@ -183,18 +180,19 @@
     const cls = catClass[f.category] || 'cat-general';
     const refsHtml = (f.references || '').toString().trim();
     const refsBlock = refsHtml.replace(/<[^>]+>/g,'').trim() ? `
-      <h4 class="refs-heading"><i class="fas fa-book-open"></i> References</h4>
+      <h4 class="refs-heading">References</h4>
       <div class="refs-body">${DunyBidi.wrap(refsHtml)}</div>` : '';
 
     document.getElementById('fatwa-detail').innerHTML = `
+      <p class="fatwa-number vol-no" id="fatwa-number"></p>
       <h1 class="fatwa-detail-title">${esc(f.title)}</h1>
 
       <div class="fatwa-question-box">
-        <span class="question-label"><i class="fas fa-question-circle"></i> The Question</span>
+        <span class="question-label">The Question</span>
         <div class="fatwa-question-text">${DunyBidi.wrap(f.question) || '<em>No question recorded.</em>'}</div>
       </div>
 
-      <span class="answer-label"><i class="fas fa-check-circle"></i> The Answer</span>
+      <span class="answer-label">The Answer</span>
       <p class="fatwa-answer-arabic">الجواب بملهم الصدق و الصواب</p>
       <div class="fatwa-answer-body">${DunyBidi.wrap(f.answer) || '<em>No answer recorded.</em>'}</div>
 
@@ -227,8 +225,8 @@
         </div>
 
         ${f.pdf_url ? `<div class="lib-actions" style="margin-bottom:1rem;">
-          <a class="btn btn-navy lib-btn" href="reader.html?type=fatawaas&id=${encodeURIComponent(f.slug)}"><i class="fas fa-book-open"></i> Read the PDF</a>
-          <a class="btn btn-outline-gold lib-btn" href="${esc(safeUrl(f.pdf_url))}" target="_blank" rel="noopener"><i class="fas fa-download"></i> Download PDF</a>
+          <a class="btn btn-navy lib-btn" href="reader.html?type=fatawaas&id=${encodeURIComponent(f.slug)}">Read the PDF</a>
+          <a class="btn btn-outline-gold lib-btn" href="${esc(safeUrl(f.pdf_url))}" target="_blank" rel="noopener">Download PDF</a>
         </div>` : ''}
 
         <div class="fatwa-share">

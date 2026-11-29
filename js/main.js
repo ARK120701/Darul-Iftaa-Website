@@ -39,29 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---- Intersection Observer: fade-up on scroll ---- */
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-  };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.program-card, .faculty-card, .about-card, .value-card, .program-detail-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(24px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-
   /* ---- Donate form: amount selection ---- */
   const customAmtInput = document.getElementById('custom-amount');
   const amtRadios = document.querySelectorAll('.amt-option input[type="radio"]');
@@ -81,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const btn = contactForm.querySelector('button[type="submit"]');
     const original = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending';
     btn.disabled = true;
 
     // Replies from fatwa@duny.us go straight to the person asking (Reply-To), and the
@@ -100,8 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     })
       .then((res) => {
         if (!res.ok) throw new Error('Request failed');
-        btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-        btn.style.background = '#2ecc71';
+        btn.innerHTML = '<i class="fas fa-check"></i> Message sent';
+        btn.style.background = '#1E6B3A';
         setTimeout(() => {
           btn.innerHTML = original;
           btn.style.background = '';
@@ -111,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .catch(() => {
         btn.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Couldn\'t send — try again';
-        btn.style.background = '#e74c3c';
+        btn.style.background = '#A32A1F';
         setTimeout(() => {
           btn.innerHTML = original;
           btn.style.background = '';
@@ -130,30 +107,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-
-  /* ---- Counter animation (hero stats) ---- */
-  const counters = document.querySelectorAll('.hero-stat-num[data-target]');
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-        let count = 0;
-        const increment = target / 60;
-        const timer = setInterval(() => {
-          count += increment;
-          if (count >= target) {
-            el.textContent = target + suffix;
-            clearInterval(timer);
-          } else {
-            el.textContent = Math.floor(count) + suffix;
-          }
-        }, 25);
-        counterObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(c => counterObserver.observe(c));
 
 });

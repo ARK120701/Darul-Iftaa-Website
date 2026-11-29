@@ -42,10 +42,10 @@
 '        <li class="nav-dropdown">\n' +
 '          <a href="articles.html">Resources <i class="fas fa-chevron-down nav-caret"></i></a>\n' +
 '          <div class="nav-dropdown-menu">\n' +
-'            <a href="articles.html"><i class="fas fa-file-lines"></i> Research Papers</a>\n' +
-'            <a href="magazine.html"><i class="fas fa-book-open"></i> Monthly Magazine</a>\n' +
-'            <a href="events.html"><i class="fas fa-calendar-days"></i> Events</a>\n' +
-'            <a href="zakat.html"><i class="fas fa-calculator"></i> Zakat Calculator</a>\n' +
+'            <a href="articles.html">Research Papers</a>\n' +
+'            <a href="magazine.html">Monthly Magazine</a>\n' +
+'            <a href="events.html">Events</a>\n' +
+'            <a href="zakat.html">Zakat Calculator</a>\n' +
 '          </div>\n' +
 '        </li>\n' +
 '        <li><a href="donate.html"' + act('donate.html') + '>Donate</a></li>\n' +
@@ -67,7 +67,7 @@
   window.layoutFooter = function () {
     var year = new Date().getFullYear();
     var links = LINKS.concat([['articles.html', 'Research Papers'], ['magazine.html', 'Monthly Magazine'], ['events.html', 'Events'], ['zakat.html', 'Zakat Calculator']])
-      .map(function (l) { return '<li><a href="' + l[0] + '"><i class="fas fa-chevron-right"></i> ' + l[1] + '</a></li>'; }).join('\n            ');
+      .map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + '</a></li>'; }).join('\n            ');
     document.write(
 '<footer class="footer">\n' +
 '    <div class="container">\n' +
@@ -85,9 +85,9 @@
 '        <div class="footer-col">\n' +
 '          <h4>Get Involved</h4>\n' +
 '          <ul>\n' +
-'            <li><a href="contact.html?subject=fatwa"><i class="fas fa-chevron-right"></i> Ask A Question</a></li>\n' +
-'            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>\n' +
-'            <li><a href="donate.html"><i class="fas fa-chevron-right"></i> Donate</a></li>\n' +
+'            <li><a href="contact.html?subject=fatwa">Ask A Question</a></li>\n' +
+'            <li><a href="contact.html">Contact Us</a></li>\n' +
+'            <li><a href="donate.html">Donate</a></li>\n' +
 '          </ul>\n' +
 '        </div>\n' +
 '        <div class="footer-col">\n' +

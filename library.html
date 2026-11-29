@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
@@ -32,19 +32,19 @@
   </section>
 
   <style>
-    .lib-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .lib-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0; }
     .lib-card { background: #fff; border: 1px solid var(--gold-pale); border-top: 3px solid var(--gold); border-radius: 10px; padding: 2rem 1.5rem; text-align: center; box-shadow: 0 2px 10px rgba(12,31,61,.06); display: flex; flex-direction: column; align-items: center; }
-    .lib-card .lib-card-icon { font-size: 2rem; color: var(--gold-dark); margin-bottom: .5rem; }
-    .lib-card h3 { margin: 0 0 .25rem; color: var(--navy); }
-    .lib-card .lib-card-ar { font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--gold-dark); margin: 0 0 .5rem; }
+    .lib-card .lib-card-icon { font-size: 2rem; color: var(--gold-dark); margin-bottom: 0.5rem; }
+    .lib-card h3 { margin: 0 0 0.25rem; color: var(--navy); }
+    .lib-card .lib-card-ar { font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--gold-dark); margin: 0 0 0.5rem; }
     .lib-card .lib-card-count { font-size: .9rem; color: var(--text-muted); margin: 0 0 1.25rem; }
     .lib-card .btn { margin-top: auto; }
-    .enroll-cta .goal-label { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--gold-dark); margin: 0 0 .1rem; }
-    .enroll-cta .goal-amount { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; color: var(--gold-dark); line-height: 1.1; margin: 0 0 .6rem; }
+    .enroll-cta .goal-label { font-size: .78rem; font-weight: 600; color: var(--gold-dark); margin: 0 0 .1rem; }
+    .enroll-cta .goal-amount { font-family: var(--serif); font-size: 3.2rem; font-weight: 600; color: var(--gold-dark); line-height: 1.1; margin: 0 0 0.5rem; }
     @media (max-width: 640px) { .lib-pair { grid-template-columns: 1fr; } }
     .lib-need-list { list-style-position: inside; margin: 0; padding: 0; font-size: 1.15rem; line-height: 1.9; }
     .lib-need-list li { padding: .1rem 0; border-bottom: 1px solid var(--gold-pale); }
-    .lib-need-total { text-align: center; font-weight: 700; color: var(--navy); margin: 1rem 0 0; font-size: 1.15rem; }
+    .lib-need-total { text-align: center; font-weight: 600; color: var(--navy); margin: 1rem 0 0; font-size: 1.15rem; }
   </style>
 
   <!-- BOOKS: HAVE / NEED -->
@@ -52,23 +52,20 @@
     <div class="container">
       <div class="title-block">
         <h2 class="section-title">Our Books</h2>
-        <span class="gold-line"></span>
         <p class="section-subtitle">Open a list to see every book in full.</p>
       </div>
       <div class="lib-pair">
         <div class="lib-card">
-          <div class="lib-card-icon"><i class="fas fa-book"></i></div>
           <h3>Books We Have</h3>
           <p class="lib-card-ar">الكتب الموجودة في المكتبة</p>
           <p class="lib-card-count">Our fiqh &amp; fatāwā books — 74 in total</p>
-          <button type="button" class="btn btn-navy" data-open="dlg-have"><i class="fas fa-list"></i> View the List</button>
+          <button type="button" class="btn btn-navy" data-open="dlg-have">View the List</button>
         </div>
         <div class="lib-card">
-          <div class="lib-card-icon"><i class="fas fa-book-open"></i></div>
           <h3>Books We Need</h3>
           <p class="lib-card-ar">الكتب المطلوبة لدار الإفتاء</p>
           <p class="lib-card-count">34 books we still need</p>
-          <button type="button" class="btn btn-gold" data-open="dlg-need"><i class="fas fa-list"></i> View the List</button>
+          <button type="button" class="btn btn-gold" data-open="dlg-need">View the List</button>
         </div>
       </div>
     </div>
@@ -220,7 +217,7 @@
         <p>We are looking to raise <strong>$5,000</strong> to complete our library with the classical works our Muftīs need for sound, well-researched fatāwā. Every book you sponsor becomes ṣadaqah jāriyah — a lasting reward that continues for as long as it is opened, studied, and used to serve the Ummah. Please give generously: no gift is too small, and every contribution brings us closer to the goal.</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
           <a href="https://www.donorhubusa.com/donate/duny/website?" target="_blank" rel="noopener" class="btn btn-gold btn-lg">
-            <i class="fas fa-book"></i> Donate for Books
+            Donate for Books
           </a>
         </div>
       </div>

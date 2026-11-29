@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="js/firebase-config.js"></script>
@@ -24,18 +24,8 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
   <style>
-    .upload-note {
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--gold-dark);
-      background: var(--gold-pale);
-      border: 1px solid var(--gold-light);
-      border-radius: 8px;
-      padding: 0.6rem 1rem;
-      margin: 0 auto 1.25rem;
-      max-width: 680px;
-    }
-    .upload-note i { margin-right: 0.35rem; }
+    .upload-note { text-align: center; font-size: 0.9375rem; color: var(--text-muted); margin: 0 auto 24px; max-width: 680px; }
+    .upload-note i { margin-right: 0.25rem; }
     /* ---- Iftaa Search Section ---- */
     .iftaa-search-section {
       background: var(--off-white);
@@ -58,11 +48,11 @@
     }
     #fatwa-search {
       width: 100%;
-      padding: 0.9rem 3rem 0.9rem 2.75rem;
+      padding: 1rem 3rem 1rem 2.75rem;
       border: 2px solid var(--border);
-      border-radius: 50px;
+      border-radius: 6px;
       font-size: 0.95rem;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--serif);
       color: var(--text-body);
       background: var(--white);
       outline: none;
@@ -100,13 +90,13 @@
     .cat-filter-btn {
       min-height: 40px;
       padding: 0.5rem 1rem;
-      border-radius: 50px;
+      border-radius: 6px;
       border: 2px solid var(--border);
       background: var(--white);
       color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 600;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--serif);
       cursor: pointer;
       transition: var(--transition);
       white-space: nowrap;
@@ -139,85 +129,41 @@
     }
     .results-count strong { color: var(--navy); }
     .sort-select {
-      padding: 0.4rem 0.85rem;
+      padding: 0.5rem 0.75rem;
       border: 2px solid var(--border);
       border-radius: 6px;
       font-size: 0.82rem;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--serif);
       color: var(--text-body);
       background: var(--white);
       outline: none;
       cursor: pointer;
     }
     .pdf-attach-row { margin-bottom: 1.25rem; font-size: 0.85rem; }
-    .pdf-attach-row label { display: block; font-weight: 600; color: #444; margin-bottom: 0.35rem; }
-    .pdf-attach-status { margin-top: 0.35rem; color: #666; }
+    .pdf-attach-row label { display: block; font-weight: 600; color: #444; margin-bottom: 0.25rem; }
+    .pdf-attach-status { margin-top: 0.25rem; color: #666; }
     .fatwa-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.75rem;
     }
-    .fatwa-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-    }
-    .fatwa-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: var(--transition);
-    }
-    .fatwa-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(201,162,39,0.35);
-      color: inherit;
-    }
-    .fatwa-card:hover::before { transform: scaleX(1); }
-    .fatwa-card-body { padding: 1.1rem 1.25rem 0.9rem; flex: 1; display: flex; flex-direction: column; }
+    .fatwa-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: var(--transition); display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .fatwa-card:hover { border-color: var(--gold-dark); color: inherit; }
+    .fatwa-card-body { padding: 20px 20px 16px; flex: 1; display: flex; flex-direction: column; }
     .fatwa-cat-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+
+
       padding: 0.25rem 0.75rem;
-      border-radius: 50px;
-      margin-bottom: 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
     }
-    .fatwa-serial-badge {
-      flex-shrink: 0;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--off-white);
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      padding: 0.2rem 0.65rem;
-      font-family: 'Poppins', sans-serif;
-      white-space: nowrap;
-    }
-    .fatwa-card h3 {
-      font-size: 1rem;
-      margin: 0.6rem 0 0;
-      color: var(--navy);
-      line-height: 1.35;
-    }
+    .fatwa-serial-badge { flex-shrink: 0; font-family: 'EB Garamond', Garamond, serif; font-size: 1.375rem; line-height: 1; color: var(--gold-dark); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+    .fatwa-card h3 { font-size: 1.1875rem; margin: 12px 0 0; color: var(--navy); line-height: 1.35; }
     .fatwa-arabic-title {
       font-family: 'Amiri', serif;
       font-size: 0.95rem;
@@ -226,11 +172,7 @@
       margin-bottom: 0.75rem;
       line-height: 1.7;
     }
-    .fatwa-card-footer {
-      padding: 0.6rem 1.25rem;
-      border-top: 1px solid var(--border);
-      background: var(--off-white);
-    }
+    .fatwa-card-footer { padding: 12px 20px; border-top: 1px solid var(--border); }
     .fatwa-meta-row {
       display: flex;
       align-items: center;
@@ -239,24 +181,24 @@
       font-size: 0.77rem;
       color: var(--text-muted);
     }
-    .fatwa-meta-row span { display: flex; align-items: center; gap: 0.3rem; }
+    .fatwa-meta-row span { display: flex; align-items: center; gap: 0.25rem; }
     .fatwa-meta-row i { color: var(--gold); font-size: 0.72rem; }
     .fatwa-keywords {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
     .kw-pill {
       background: var(--navy);
       color: rgba(255,255,255,0.8);
       font-size: 0.68rem;
       font-weight: 500;
-      padding: 0.18rem 0.6rem;
-      border-radius: 50px;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
       cursor: pointer;
       transition: var(--transition);
       border: none;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--serif);
     }
     .kw-pill:hover {
       background: var(--gold);
@@ -288,7 +230,7 @@
       background: var(--gold-pale);
       border: 1px solid rgba(201,162,39,0.4);
       border-radius: var(--radius);
-      padding: 0.6rem 1rem;
+      padding: 0.5rem 1rem;
       margin-bottom: 1.5rem;
       font-size: 0.85rem;
       color: var(--navy);
@@ -298,26 +240,8 @@
     .clear-filter-link { margin-left: auto; color: var(--blue); cursor: pointer; font-weight: 600; font-size: 0.82rem; }
 
     /* ---- Upload CTA ---- */
-    .upload-cta {
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      border-radius: var(--radius-lg);
-      padding: 2rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      margin-top: 3rem;
-      position: relative;
-      overflow: hidden;
-      flex-wrap: wrap;
-    }
-    .upload-cta::before {
-      content:'';
-      position:absolute;inset:0;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='rgba(201%2C162%2C39%2C0.08)' stroke-width='1'%3E%3Cpolygon points='30,4 35,20 52,15 42,29 55,38 38,40 35,57 30,43 25,57 22,40 5,38 18,29 8,15 25,20'/%3E%3C/g%3E%3C/svg%3E");
-      background-size:60px;
-    }
-    .upload-cta h3 { color: var(--white); margin-bottom: 0.3rem; position: relative; }
+    .upload-cta { background: var(--navy); border-radius: var(--radius-lg); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; flex-wrap: wrap; }
+    .upload-cta h3 { color: var(--white); margin-bottom: 0.25rem; position: relative; }
     .upload-cta p { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin: 0; position: relative; }
     .upload-cta .btn { position: relative; flex-shrink: 0; }
 
@@ -328,12 +252,7 @@
     }
     @media (max-width: 768px) { .iftaa-search-section { top: 0; } }
 
-    /* Fataawas page typography: Times New Roman throughout (icons excluded); sizes follow the normal type scale */
-    #fataawas-hero, #fataawas-hero *:not(i),
-    .iftaa-search-section, .iftaa-search-section *:not(i),
-    .iftaa-main, .iftaa-main *:not(i) {
-      font-family: 'Times New Roman', Times, serif !important;
-    }
+
   </style>
 </head>
 <body>
@@ -343,7 +262,7 @@
   <script>layoutNav();</script>
 
   <!-- PAGE HERO -->
-  <section class="page-hero" id="fataawas-hero" style="background: linear-gradient(135deg, rgba(12,31,61,.85), rgba(26,75,140,.75)), url('Radd.jpg') center 70%/cover no-repeat;">
+  <section class="page-hero" id="fataawas-hero" style="background: linear-gradient(rgba(12,31,61,0.8),rgba(12,31,61,0.88)), url('Radd.jpg') center 70%/cover no-repeat;">
     <div class="container">
       <div class="breadcrumb">
         <a href="index.html">Home</a>
@@ -361,26 +280,26 @@
     <div class="container">
       <div class="search-bar-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" id="fatwa-search" placeholder="Search by keyword, topic, or question…" autocomplete="off" />
+        <input type="text" id="fatwa-search" placeholder="Search fatāwā" aria-label="Search by keyword, topic, or question" autocomplete="off" />
         <button id="clear-search" aria-label="Clear search">&times;</button>
       </div>
       <div class="category-filter-bar" id="category-filters">
         <button class="cat-filter-btn active" data-cat="all" aria-pressed="true">All Categories</button>
-        <button class="cat-filter-btn cat-salah" data-cat="Salah" aria-pressed="false"><i class="fas fa-mosque"></i> Ṣalāh</button>
-        <button class="cat-filter-btn cat-zakaat" data-cat="Zakaat" aria-pressed="false"><i class="fas fa-hand-holding-heart"></i> Zakāt</button>
-        <button class="cat-filter-btn cat-sawm" data-cat="Sawm" aria-pressed="false"><i class="fas fa-moon"></i> Ṣawm</button>
-        <button class="cat-filter-btn cat-purification" data-cat="Purification" aria-pressed="false"><i class="fas fa-droplet"></i> Purification</button>
-        <button class="cat-filter-btn cat-hajj" data-cat="Hajj & Umrah" aria-pressed="false"><i class="fas fa-kaaba"></i> Ḥajj &amp; ʿUmrah</button>
-        <button class="cat-filter-btn cat-marriage" data-cat="Marriage & Family" aria-pressed="false"><i class="fas fa-heart"></i> Marriage</button>
-        <button class="cat-filter-btn cat-divorce" data-cat="Divorce" aria-pressed="false"><i class="fas fa-heart-crack"></i> Divorce</button>
-        <button class="cat-filter-btn cat-business" data-cat="Business & Finance" aria-pressed="false"><i class="fas fa-coins"></i> Business</button>
-        <button class="cat-filter-btn cat-food" data-cat="Food & Drink" aria-pressed="false"><i class="fas fa-utensils"></i> Food &amp; Drink</button>
-        <button class="cat-filter-btn cat-funerals" data-cat="Funerals" aria-pressed="false"><i class="fas fa-dove"></i> Funerals</button>
-        <button class="cat-filter-btn cat-inheritance" data-cat="Inheritance" aria-pressed="false"><i class="fas fa-scroll"></i> Inheritance</button>
-        <button class="cat-filter-btn cat-endowments" data-cat="Endowments" aria-pressed="false"><i class="fas fa-hand-holding"></i> Endowments</button>
-        <button class="cat-filter-btn cat-oaths" data-cat="Oaths & Vows" aria-pressed="false"><i class="fas fa-hands-praying"></i> Oaths &amp; Vows</button>
-        <button class="cat-filter-btn cat-general" data-cat="General" aria-pressed="false"><i class="fas fa-circle-info"></i> General</button>
-        <button class="cat-filter-btn cat-prohibition" data-cat="Prohibition & Permissibility" aria-pressed="false"><i class="fas fa-ban"></i> Prohibition &amp; Permissibility</button>
+        <button class="cat-filter-btn cat-salah" data-cat="Salah" aria-pressed="false">Ṣalāh</button>
+        <button class="cat-filter-btn cat-zakaat" data-cat="Zakaat" aria-pressed="false">Zakāt</button>
+        <button class="cat-filter-btn cat-sawm" data-cat="Sawm" aria-pressed="false">Ṣawm</button>
+        <button class="cat-filter-btn cat-purification" data-cat="Purification" aria-pressed="false">Purification</button>
+        <button class="cat-filter-btn cat-hajj" data-cat="Hajj & Umrah" aria-pressed="false">Ḥajj &amp; ʿUmrah</button>
+        <button class="cat-filter-btn cat-marriage" data-cat="Marriage & Family" aria-pressed="false">Marriage</button>
+        <button class="cat-filter-btn cat-divorce" data-cat="Divorce" aria-pressed="false">Divorce</button>
+        <button class="cat-filter-btn cat-business" data-cat="Business & Finance" aria-pressed="false">Business</button>
+        <button class="cat-filter-btn cat-food" data-cat="Food & Drink" aria-pressed="false">Food &amp; Drink</button>
+        <button class="cat-filter-btn cat-funerals" data-cat="Funerals" aria-pressed="false">Funerals</button>
+        <button class="cat-filter-btn cat-inheritance" data-cat="Inheritance" aria-pressed="false">Inheritance</button>
+        <button class="cat-filter-btn cat-endowments" data-cat="Endowments" aria-pressed="false">Endowments</button>
+        <button class="cat-filter-btn cat-oaths" data-cat="Oaths & Vows" aria-pressed="false">Oaths &amp; Vows</button>
+        <button class="cat-filter-btn cat-general" data-cat="General" aria-pressed="false">General</button>
+        <button class="cat-filter-btn cat-prohibition" data-cat="Prohibition & Permissibility" aria-pressed="false">Prohibition &amp; Permissibility</button>
       </div>
     </div>
   </div>
@@ -388,7 +307,7 @@
   <!-- MAIN CONTENT -->
   <section class="iftaa-main">
     <div class="container">
-      <p class="upload-note"><i class="fas fa-circle-info"></i> We are uploading our fatāwā from the past ten years — more are added regularly.</p>
+      <p class="upload-note">We are uploading our fatāwā from the past ten years — more are added regularly.</p>
       <div class="results-bar">
         <p class="results-count">Showing <strong id="result-count">0</strong> <span id="result-noun">fatāwā</span></p>
         <select class="sort-select" id="sort-select">
@@ -421,7 +340,7 @@
           <p>Submit your question to our scholars and receive a researched Islamic ruling.</p>
         </div>
         <a href="contact.html?subject=fatwa" class="btn btn-gold btn-lg">
-          <i class="fas fa-paper-plane"></i> Submit a Question
+          Submit a Question
         </a>
       </div>
     </div>
@@ -495,7 +414,7 @@
   // ── Build a single fatwa card ─────────────────────────────────────────────
   function buildCard(f) {
     const cls = catClass[f.category] || 'cat-general';
-    const writtenBy = f.written_by ? `<span><i class="fas fa-pen-nib"></i> ${safe(f.written_by)}</span>` : '';
+    const writtenBy = f.written_by ? `<span>${safe(f.written_by)}</span>` : '';
 
     const num = serialMap[f.slug];
 
@@ -512,7 +431,7 @@
         </div>
         <div class="fatwa-card-footer">
           <div class="fatwa-meta-row">
-            <span><i class="fas fa-calendar"></i> ${formatDate(f.date)}</span>
+            <span>${formatDate(f.date)}</span>
             ${writtenBy}
           </div>
         </div>
@@ -925,28 +844,28 @@
     display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
     font-size: 1.3rem; color: var(--navy);
   }
-  .adm-modal h2 { font-family: 'Playfair Display',serif; color: var(--navy); font-size: 1.3rem; margin-bottom: 0.2rem; }
+  .adm-modal h2 { font-family: var(--serif); color: var(--navy); font-size: 1.3rem; margin-bottom: 0.25rem; }
   .adm-modal-sub { color: #999; font-size: 0.82rem; margin-bottom: 1.5rem; }
   .adm-error {
     display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626;
-    border-radius: 8px; padding: 0.55rem 0.85rem; font-size: 0.82rem; margin-bottom: 1rem;
-    align-items: center; gap: 0.4rem; text-align: left;
+    border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.82rem; margin-bottom: 1rem;
+    align-items: center; gap: 0.5rem; text-align: left;
   }
   .adm-error.show { display: flex; }
   .adm-field { margin-bottom: 1rem; text-align: left; }
-  .adm-field label { display: block; font-size: 0.77rem; font-weight: 600; color: #555; margin-bottom: 0.35rem; letter-spacing: 0.03em; text-transform: uppercase; }
+  .adm-field label { display: block; font-size: 0.77rem; font-weight: 600; color: #555; margin-bottom: 0.25rem; }
   .adm-input-wrap { position: relative; }
   .adm-input-wrap > i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 0.82rem; pointer-events: none; }
   .adm-input-wrap input {
-    width: 100%; padding: 0.72rem 2.5rem 0.72rem 2.3rem; border: 1.5px solid #e0e0e0; border-radius: 9px;
-    font-size: 0.9rem; font-family: 'Poppins',sans-serif; color: #333; outline: none;
+    width: 100%; padding: 0.75rem 2.5rem 0.75rem 2.25rem; border: 1.5px solid #e0e0e0; border-radius: 9px;
+    font-size: 0.9rem; font-family: var(--serif); color: #333; outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .adm-input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,0.1); }
   .adm-eye { position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%); cursor: pointer; color: #bbb; font-size: 0.82rem; }
   .adm-login-btn {
-    width: 100%; padding: 0.8rem; background: var(--navy); color: #fff; border: none; border-radius: 9px;
-    font-size: 0.92rem; font-weight: 600; font-family: 'Poppins',sans-serif; cursor: pointer;
+    width: 100%; padding: 0.75rem; background: var(--navy); color: #fff; border: none; border-radius: 9px;
+    font-size: 0.92rem; font-weight: 600; font-family: var(--serif); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 0.5rem;
     transition: background 0.2s; margin-top: 0.5rem;
   }
@@ -962,20 +881,20 @@
     background: var(--navy); height: 58px; display: flex; align-items: center;
     justify-content: space-between; padding: 0 1.5rem; flex-shrink: 0;
   }
-  .adm-panel-brand { color: #fff; font-family: 'Playfair Display',serif; font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+  .adm-panel-brand { color: #fff; font-family: var(--serif); font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
   .adm-panel-brand i { color: var(--gold); }
   .adm-panel-actions { display: flex; align-items: center; gap: 0.5rem; }
   .adm-tab-btn {
     background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.15);
-    padding: 0.38rem 0.9rem; border-radius: 6px; font-size: 0.8rem; font-weight: 500;
-    font-family: 'Poppins',sans-serif; cursor: pointer; display: flex; align-items: center; gap: 0.35rem;
-    transition: all 0.2s;
+    padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; font-weight: 500;
+    font-family: var(--serif); cursor: pointer; display: flex; align-items: center; gap: 0.25rem;
+    transition: var(--transition);
   }
-  .adm-tab-btn.active, .adm-tab-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .adm-tab-btn.active, .adm-tab-btn:hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #fff; }
   .adm-logout-btn {
     background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.7);
-    padding: 0.38rem 0.9rem; border-radius: 6px; font-size: 0.8rem; font-family: 'Poppins',sans-serif;
-    cursor: pointer; display: flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+    padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; font-family: var(--serif);
+    cursor: pointer; display: flex; align-items: center; gap: 0.25rem; transition: var(--transition);
   }
   .adm-logout-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
 
@@ -987,7 +906,7 @@
     margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.04);
   }
   .adm-section h3 {
-    font-family: 'Playfair Display',serif; color: var(--navy); font-size: 1rem; margin-bottom: 1.1rem;
+    font-family: var(--serif); color: var(--navy); font-size: 1rem; margin-bottom: 1rem;
     padding-bottom: 0.75rem; border-bottom: 1px solid #e8ecf0; display: flex; align-items: center; gap: 0.5rem;
   }
   .adm-section h3 i { color: var(--gold); font-size: 0.9rem; }
@@ -995,12 +914,12 @@
   .adm-row:last-child { margin-bottom: 0; }
   .adm-row.full { grid-template-columns: 1fr; }
   .adm-row.three { grid-template-columns: 1fr 1fr 1fr; }
-  .adm-fld { display: flex; flex-direction: column; gap: 0.38rem; }
-  .adm-fld label { font-size: 0.76rem; font-weight: 600; color: #555; letter-spacing: 0.03em; text-transform: uppercase; }
+  .adm-fld { display: flex; flex-direction: column; gap: 0.5rem; }
+  .adm-fld label { font-size: 0.76rem; font-weight: 600; color: #555; }
   .adm-fld label .req { color: #e53e3e; }
   .adm-fld input, .adm-fld select, .adm-fld textarea {
-    padding: 0.65rem 0.85rem; border: 1.5px solid #e0e4ea; border-radius: 8px; font-size: 0.88rem;
-    font-family: 'Poppins',sans-serif; color: #333; background: #fafbfc; outline: none;
+    padding: 0.75rem 0.75rem; border: 1.5px solid #e0e4ea; border-radius: 8px; font-size: 0.88rem;
+    font-family: var(--serif); color: #333; background: #fafbfc; outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .adm-fld input:focus, .adm-fld select:focus, .adm-fld textarea:focus {
@@ -1010,26 +929,26 @@
   .adm-fld textarea.tall { min-height: 240px; }
 
   .adm-tag-wrap {
-    border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.4rem 0.75rem; display: flex; flex-wrap: wrap;
-    gap: 0.4rem; align-items: center; min-height: 42px; cursor: text; background: #fafbfc;
+    border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.5rem 0.75rem; display: flex; flex-wrap: wrap;
+    gap: 0.5rem; align-items: center; min-height: 42px; cursor: text; background: #fafbfc;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .adm-tag-wrap:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,0.1); background: #fff; }
-  .adm-tag-wrap input { border: none; outline: none; font-size: 0.87rem; font-family: 'Poppins',sans-serif; flex: 1; min-width: 130px; background: transparent; }
-  .adm-kw-pill { background: var(--navy); color: rgba(255,255,255,0.85); padding: 0.18rem 0.6rem; border-radius: 20px; font-size: 0.75rem; display: flex; align-items: center; gap: 0.3rem; }
+  .adm-tag-wrap input { border: none; outline: none; font-size: 0.87rem; font-family: var(--serif); flex: 1; min-width: 130px; background: transparent; }
+  .adm-kw-pill { background: var(--navy); color: rgba(255,255,255,0.85); padding: 0.25rem 0.5rem; border-radius: 20px; font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem; }
   .adm-kw-pill button { background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 0.78rem; padding: 0; line-height: 1; }
   .adm-kw-pill button:hover { color: #fff; }
 
   .adm-form-footer { display: flex; gap: 0.75rem; align-items: center; padding-top: 0.5rem; }
   .adm-upload-btn {
-    background: var(--navy); color: #fff; border: none; padding: 0.8rem 2rem; border-radius: 8px;
-    font-size: 0.92rem; font-weight: 600; font-family: 'Poppins',sans-serif; cursor: pointer;
+    background: var(--navy); color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px;
+    font-size: 0.92rem; font-weight: 600; font-family: var(--serif); cursor: pointer;
     display: flex; align-items: center; gap: 0.5rem; transition: background 0.2s;
   }
   .adm-upload-btn:hover { background: #1e3a8a; }
   .adm-clear-btn {
-    background: transparent; color: #888; border: 1.5px solid #ddd; padding: 0.8rem 1.4rem; border-radius: 8px;
-    font-size: 0.88rem; font-family: 'Poppins',sans-serif; cursor: pointer; transition: all 0.2s;
+    background: transparent; color: #888; border: 1.5px solid #ddd; padding: 0.75rem 1.5rem; border-radius: 8px;
+    font-size: 0.88rem; font-family: var(--serif); cursor: pointer; transition: var(--transition);
   }
   .adm-clear-btn:hover { border-color: #aaa; color: #444; }
 
@@ -1039,10 +958,10 @@
   }
   .adm-upload-success.show { display: flex; }
   .adm-upload-success i { font-size: 1.3rem; color: #16a34a; flex-shrink: 0; }
-  .adm-success-dismiss { background: none; border: none; color: #16a34a; font-weight: 600; cursor: pointer; margin-left: 0.5rem; font-size: 0.82rem; text-decoration: underline; font-family: 'Poppins',sans-serif; }
+  .adm-success-dismiss { background: none; border: none; color: #16a34a; font-weight: 600; cursor: pointer; margin-left: 0.5rem; font-size: 0.82rem; text-decoration: underline; font-family: var(--serif); }
 
   .adm-manage-header { margin-bottom: 1.5rem; }
-  .adm-manage-header h3 { font-family: 'Playfair Display',serif; color: var(--navy); font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .adm-manage-header h3 { font-family: var(--serif); color: var(--navy); font-size: 1.2rem; margin-bottom: 0.25rem; }
   .adm-manage-header p { font-size: 0.82rem; color: #888; }
 
   .adm-list-item {
@@ -1051,21 +970,21 @@
   }
   .adm-list-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
   .adm-list-title { flex: 1; font-size: 0.9rem; color: var(--navy); font-weight: 500; }
-  .adm-list-cat { font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 20px; background: rgba(12,31,61,0.07); color: var(--navy); white-space: nowrap; }
+  .adm-list-cat { font-size: 0.72rem; padding: 0.25rem 0.5rem; border-radius: 20px; background: rgba(12,31,61,0.07); color: var(--navy); white-space: nowrap; }
   .adm-list-date { font-size: 0.75rem; color: #999; white-space: nowrap; }
-  .adm-list-btns { display: flex; gap: 0.4rem; }
+  .adm-list-btns { display: flex; gap: 0.5rem; }
   .adm-list-info { flex: 1; min-width: 0; }
   .adm-list-title { font-size: 0.9rem; color: var(--navy); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .adm-list-meta { font-size: 0.73rem; color: #999; margin-top: 0.15rem; }
-  .adm-list-btn { padding: 0.28rem 0.65rem; border-radius: 5px; font-size: 0.75rem; font-family: 'Poppins',sans-serif; cursor: pointer; border: none; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .adm-list-meta { font-size: 0.73rem; color: #999; margin-top: 0.25rem; }
+  .adm-list-btn { padding: 0.25rem 0.75rem; border-radius: 5px; font-size: 0.75rem; font-family: var(--serif); cursor: pointer; border: none; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; }
   .adm-list-view { background: var(--navy); color: #fff; }
   .adm-list-edit { background: #eff6ff; color: #1d4ed8; }
   .adm-list-edit:hover { background: #1d4ed8; color: #fff; }
   .adm-list-del  { background: #fee2e2; color: #dc2626; }
   .adm-list-del:hover { background: #dc2626; color: #fff; }
   .adm-empty { text-align: center; padding: 3rem 1rem; color: #aaa; }
-  .adm-empty i { font-size: 2rem; display: block; margin-bottom: 0.6rem; }
-  .adm-src-badge { font-size: 0.65rem; padding: 0.1rem 0.45rem; border-radius: 20px; font-weight: 600; vertical-align: middle; margin-left: 0.3rem; }
+  .adm-empty i { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .adm-src-badge { font-size: 0.65rem; padding: 0.1rem 0.5rem; border-radius: 20px; font-weight: 600; vertical-align: middle; margin-left: 0.25rem; }
   .adm-src-local  { background: #dbeafe; color: #1d4ed8; }
   .adm-src-json   { background: #dcfce7; color: #15803d; }
   .adm-src-hidden { background: #fef9c3; color: #92400e; }
@@ -1076,88 +995,88 @@
   .adm-list-item-hidden { opacity: 0.55; }
 
   .pdf-drop-zone {
-    border: 2px dashed #d0d5de; border-radius: 12px; background: #f8f9fc; padding: 1.4rem 1.5rem;
+    border: 2px dashed #d0d5de; border-radius: 12px; background: #f8f9fc; padding: 1.5rem 1.5rem;
     display: flex; align-items: center; gap: 1.25rem; cursor: pointer; transition: border-color 0.2s, background 0.2s;
     margin-bottom: 1.5rem;
   }
   .pdf-drop-zone:hover, .pdf-drop-zone.drag-over { border-color: var(--gold); background: #fffdf4; }
   .pdf-drop-icon { font-size: 2rem; color: #e53e3e; flex-shrink: 0; }
   .pdf-drop-text { flex: 1; }
-  .pdf-drop-text strong { display: block; color: #1a1a2e; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .pdf-drop-text strong { display: block; color: #1a1a2e; font-size: 0.95rem; margin-bottom: 0.25rem; }
   .pdf-drop-text span { color: #888; font-size: 0.8rem; }
-  .pdf-drop-btn { background: var(--navy); color: #fff; border-radius: 8px; padding: 0.5rem 1.1rem; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
-  .pdf-parsing-status { display: flex; align-items: center; gap: 0.6rem; color: #666; font-size: 0.85rem; margin-bottom: 1rem; }
+  .pdf-drop-btn { background: var(--navy); color: #fff; border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+  .pdf-parsing-status { display: flex; align-items: center; gap: 0.5rem; color: #666; font-size: 0.85rem; margin-bottom: 1rem; }
   .pdf-spinner { width: 14px; height: 14px; border: 2px solid #ddd; border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
 
-  .adm-preview-btn { padding: 0.75rem 1.4rem; background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; border-radius: 10px; font-size: 0.9rem; font-weight: 600; font-family: 'Poppins',sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; transition: background 0.2s; }
+  .adm-preview-btn { padding: 0.75rem 1.5rem; background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; border-radius: 10px; font-size: 0.9rem; font-weight: 600; font-family: var(--serif); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.2s; }
   .adm-preview-btn:hover { background: #15803d; color: #fff; border-color: #15803d; }
 
   .fp-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: stretch; }
   .fp-modal { background: #f4f6fa; width: 100%; display: flex; flex-direction: column; }
-  .fp-modal-topbar { background: var(--navy); color: #fff; padding: 0.9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .fp-modal-topbar { background: var(--navy); color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
   .fp-modal-title { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
-  .fp-modal-actions { display: flex; gap: 0.6rem; }
-  .fp-publish-btn { background: var(--gold); color: var(--navy); border: none; border-radius: 8px; padding: 0.5rem 1.2rem; font-size: 0.85rem; font-weight: 700; font-family: 'Poppins',sans-serif; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+  .fp-modal-actions { display: flex; gap: 0.5rem; }
+  .fp-publish-btn { background: var(--gold); color: var(--navy); border: none; border-radius: 8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight: 600; font-family: var(--serif); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
   .fp-publish-btn:hover { background: #b8891e; }
-  .fp-close-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; font-family: 'Poppins',sans-serif; cursor: pointer; }
+  .fp-close-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.85rem; font-family: var(--serif); cursor: pointer; }
   .fp-close-btn:hover { background: rgba(255,255,255,0.2); }
   .fp-modal-body { display: grid; grid-template-columns: 380px 1fr; flex: 1; overflow: hidden; }
   .fp-fields { padding: 1.5rem; overflow-y: auto; background: #fff; border-right: 1px solid #e4e8ef; display: flex; flex-direction: column; gap: 1rem; }
   .fp-preview { padding: 1.5rem; overflow-y: auto; }
-  .fp-section-head { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 0.75rem; }
-  .fp-field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .fp-section-head { font-size: 0.8rem; font-weight: 600; color: #888; margin-bottom: 0.75rem; }
+  .fp-field { display: flex; flex-direction: column; gap: 0.25rem; }
   .fp-field label { font-size: 0.75rem; font-weight: 600; color: #555; }
-  .fp-field input, .fp-field select { border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.88rem; font-family: 'Poppins',sans-serif; color: #333; outline: none; }
+  .fp-field input, .fp-field select { border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.88rem; font-family: var(--serif); color: #333; outline: none; }
   .fp-field input:focus, .fp-field select:focus { border-color: var(--gold); }
-  .fp-rich { border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.88rem; font-family: 'Poppins',sans-serif; color: #333; min-height: 80px; outline: none; white-space: pre-wrap; line-height: 1.7; }
+  .fp-rich { border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.88rem; font-family: var(--serif); color: #333; min-height: 80px; outline: none; white-space: pre-wrap; line-height: 1.7; }
   .fp-rich:focus { border-color: var(--gold); }
   .fp-rich-tall { min-height: 160px; }
   .fp-rich-refs { font-family: 'Amiri',serif; font-size: 1rem; line-height: 2; direction: auto; }
 
   .fp-preview-card { background: #fff; border-radius: 12px; padding: 2rem 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
-  .fp-preview-card .fatwa-question-box { background: linear-gradient(135deg, var(--navy), #1e3a8a); border-radius: 12px; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
-  .fp-preview-card .question-label { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,162,39,0.2); border: 1px solid rgba(201,162,39,0.4); color: #f0d060; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 50px; margin-bottom: 1rem; }
-  .fp-preview-card .fatwa-question-text { color: rgba(255,255,255,0.92); font-size: 1.05rem; line-height: 1.8; font-style: italic; margin: 0; }
-  .fp-preview-card .answer-label { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,162,39,0.12); border: 1px solid rgba(201,162,39,0.3); color: #8a6010; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 50px; margin-bottom: 1.25rem; }
+  .fp-preview-card .fatwa-question-box { background: var(--navy); border-radius: 12px; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+  .fp-preview-card .question-label { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,162,39,0.2); border: 1px solid rgba(201,162,39,0.4); color: #f0d060; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+  .fp-preview-card .fatwa-question-text { color: rgba(255,255,255,0.92); font-size: 1.05rem; line-height: 1.8; margin: 0; }
+  .fp-preview-card .answer-label { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,162,39,0.12); border: 1px solid rgba(201,162,39,0.3); color: #8a6010; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 6px; margin-bottom: 1.25rem; }
   .fp-preview-card .fatwa-answer-body { font-size: 0.97rem; line-height: 1.9; color: #444; }
-  .fp-preview-card .fatwa-answer-body p { margin-bottom: 1.1rem; }
-  .fp-preview-card .fatwa-answer-body strong { font-weight: 700; color: #0C1F3D; }
+  .fp-preview-card .fatwa-answer-body p { margin-bottom: 1rem; }
+  .fp-preview-card .fatwa-answer-body strong { font-weight: 600; color: #0C1F3D; }
   .fp-preview-card .fatwa-answer-body u { text-decoration: underline; }
-  .fp-preview-card .fp-refs-heading { font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin: 1.75rem 0 0.85rem; padding-top: 1.5rem; border-top: 2px solid #eee; }
-  .fp-preview-card .fp-refs-heading i { color: var(--gold); margin-right: 0.4rem; }
+  .fp-preview-card .fp-refs-heading { font-size: 0.88rem; font-weight: 600; color: #888; margin: 1.75rem 0 0.75rem; padding-top: 1.5rem; border-top: 2px solid #eee; }
+  .fp-preview-card .fp-refs-heading i { color: var(--gold); margin-right: 0.5rem; }
   .fp-preview-card .fp-refs-body { font-family: 'Amiri',serif; font-size: 1.15rem; line-height: 2; color: #1a1a1a; }
   .fp-preview-card .fatwa-closing { margin-top: 2.5rem; border-top: 2px solid #eee; padding-top: 2rem; }
-  .fp-preview-card .allah-knows-best { font-family: 'Playfair Display',serif; font-size: 1.1rem; font-style: italic; color: var(--navy); margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.6rem; }
+  .fp-preview-card .allah-knows-best { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.5rem; }
   .fp-preview-card .allah-knows-best::before { content:''; display:inline-block; width:4px; height:1.2em; background:var(--gold); border-radius:2px; flex-shrink:0; }
   .fp-preview-card .attribution-list { display: flex; flex-direction: column; gap: 1rem; }
-  .fp-preview-card .attr-role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin-bottom: 0.15rem; }
-  .fp-preview-card .attr-name { font-family: 'Playfair Display',serif; font-size: 1rem; color: var(--navy); font-weight: 600; margin-bottom: 0.1rem; }
+  .fp-preview-card .attr-role { font-size: 0.72rem; font-weight: 600; color: #888; margin-bottom: 0.25rem; }
+  .fp-preview-card .attr-name { font-family: var(--serif); font-size: 1rem; color: var(--navy); font-weight: 600; margin-bottom: 0.1rem; }
   .fp-preview-card .attr-title { font-size: 0.83rem; color: #555; }
-  .fp-preview-card .fatwa-cat-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.25rem 0.75rem; border-radius: 50px; margin-bottom: 0.85rem; }
+  .fp-preview-card .fatwa-cat-badge { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 6px; margin-bottom: 0.75rem; }
 
   .adm-tab-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; }
-  .adm-tab-header h2 { font-family: 'Playfair Display',serif; color: var(--navy); font-size: 1.3rem; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem; }
+  .adm-tab-header h2 { font-family: var(--serif); color: var(--navy); font-size: 1.3rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
   .adm-tab-header h2 i { color: var(--gold); font-size: 1rem; }
   .adm-tab-header p { font-size: 0.82rem; color: #888; }
   .adm-cancel-edit {
-    background: #fff3cd; color: #856404; border: 1px solid #ffc107; padding: 0.45rem 1rem; border-radius: 7px;
-    font-size: 0.8rem; font-weight: 600; font-family: 'Poppins',sans-serif; cursor: pointer;
-    display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; transition: background 0.2s;
+    background: #fff3cd; color: #856404; border: 1px solid #ffc107; padding: 0.5rem 1rem; border-radius: 7px;
+    font-size: 0.8rem; font-weight: 600; font-family: var(--serif); cursor: pointer;
+    display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; transition: background 0.2s;
   }
   .adm-cancel-edit:hover { background: #ffc107; color: #333; }
-  .adm-hint { font-size: 0.75rem; color: #999; margin-top: 0.3rem; }
+  .adm-hint { font-size: 0.75rem; color: #666; margin-top: 0.25rem; }
 
   .adm-rich-editor {
-    border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.9rem;
-    font-family: 'Poppins', sans-serif; color: #333; background: #fafbfc; outline: none; min-height: 110px;
+    border: 1.5px solid #e0e4ea; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem;
+    font-family: var(--serif); color: #333; background: #fafbfc; outline: none; min-height: 110px;
     line-height: 1.7; transition: border-color 0.2s, box-shadow 0.2s; white-space: pre-wrap; overflow-y: auto;
   }
   .adm-rich-editor.tall { min-height: 260px; }
   .adm-rich-editor:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,0.1); background: #fff; }
   .adm-rich-editor:empty::before { content: attr(data-placeholder); color: #aaa; pointer-events: none; }
-  .adm-rich-editor b, .adm-rich-editor strong { font-weight: 700; }
+  .adm-rich-editor b, .adm-rich-editor strong { font-weight: 600; }
   .adm-rich-editor u { text-decoration: underline; }
-  .adm-rich-editor em, .adm-rich-editor i { font-style: italic; }
+  .adm-rich-editor em, .adm-rich-editor i { }
 
   #u-refs { font-family: 'Amiri', serif; font-size: 1.05rem; line-height: 2; direction: auto; }
 
@@ -2048,7 +1967,7 @@
 
     document.getElementById('fp-preview-card').innerHTML = `
       <span class="fatwa-cat-badge ${cls}">${esc(catLabel(category))}</span>
-      <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--navy);margin-bottom:0.4rem;line-height:1.3;">${esc(title)}</h2>
+      <h2 style="font-family:var(--serif);font-size:1.7rem;color:var(--navy);margin-bottom:0.4rem;line-height:1.3;">${esc(title)}</h2>
       ${dateStr ? `<p style="font-size:0.82rem;color:#888;margin-bottom:2rem;">${dateStr}</p>` : ''}
 
       <div class="fatwa-question-box">
