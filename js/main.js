@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---- Contact form submission (sends to fatwa@duny.us via FormSubmit) ---- */
-  const contactForm = document.getElementById('contact-form');
+  const contactForm = document.getElementById('contact-form') || document.getElementById('apply-form');
   contactForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const btn = contactForm.querySelector('button[type="submit"]');
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const replyTo = document.getElementById('reply-to');
     if (replyTo) replyTo.value = askerEmail;
     const subject = contactForm.querySelector('[name="_subject"]');
-    if (subject) subject.value = 'New question from ' + (askerName || askerEmail || 'a visitor') + ' — Darul Iftaa New York';
+    if (subject) subject.value = (contactForm.dataset.subjectPrefix || 'New question from') + ' ' + (askerName || askerEmail || 'a visitor') + ' — Darul Iftaa New York';
 
     fetch(contactForm.action, {
       method: 'POST',

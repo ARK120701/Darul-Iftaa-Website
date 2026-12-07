@@ -22,7 +22,7 @@
 
   var LINKS = [
     ['index.html', 'Home'], ['about.html', 'About Us'], ['faculty.html', 'Faculty'],
-    ['iftaa-course.html', 'Iftāʾ Course'], ['graduates.html', 'Graduates'], ['library.html', 'Library'], ['iftaa.html', 'Fatāwā']
+    ['iftaa-course.html', 'Iftāʾ Course'], ['graduates.html', 'Graduates'], ['library.html', 'Library'], ['iftaa.html', 'Fatāwā'], ['zakat.html', 'Zakat Calculator']
   ];
 
   window.layoutNav = function () {
@@ -45,10 +45,9 @@
 '            <a href="articles.html">Research Papers</a>\n' +
 '            <a href="magazine.html">Monthly Magazine</a>\n' +
 '            <a href="events.html">Events</a>\n' +
-'            <a href="zakat.html">Zakat Calculator</a>\n' +
 '          </div>\n' +
 '        </li>\n' +
-'        <li><a href="donate.html"' + act('donate.html') + '>Donate</a></li>\n' +
+'        <li><a href="https://www.donorhubusa.com/donate/duny/website?" target="_blank" rel="noopener">Donate</a></li>\n' +
 '        <li><a href="contact.html?subject=fatwa" class="nav-donate-btn">Ask A Question</a></li>\n' +
 '      </ul>\n' +
 '      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>\n' +
@@ -57,8 +56,7 @@
 '      <a href="articles.html"' + act('articles.html') + '>Research Papers</a>\n' +
 '      <a href="magazine.html"' + (page === 'magazine.html' ? ' class="active"' : '') + '>Monthly Magazine</a>\n' +
 '      <a href="events.html"' + (page === 'events.html' ? ' class="active"' : '') + '>Events</a>\n' +
-'      <a href="zakat.html"' + act('zakat.html') + '>Zakat Calculator</a>\n' +
-'      <a href="donate.html"' + act('donate.html') + '>Donate</a>\n' +
+'      <a href="https://www.donorhubusa.com/donate/duny/website?" target="_blank" rel="noopener">Donate</a>\n' +
 '      <a href="contact.html?subject=fatwa">Ask A Question</a>\n' +
 '    </nav>\n' +
 '  </nav>');
@@ -66,7 +64,7 @@
 
   window.layoutFooter = function () {
     var year = new Date().getFullYear();
-    var links = LINKS.concat([['articles.html', 'Research Papers'], ['magazine.html', 'Monthly Magazine'], ['events.html', 'Events'], ['zakat.html', 'Zakat Calculator']])
+    var links = LINKS.concat([['articles.html', 'Research Papers'], ['magazine.html', 'Monthly Magazine'], ['events.html', 'Events']])
       .map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + '</a></li>'; }).join('\n            ');
     document.write(
 '<footer class="footer">\n' +
@@ -87,12 +85,12 @@
 '          <ul>\n' +
 '            <li><a href="contact.html?subject=fatwa">Ask A Question</a></li>\n' +
 '            <li><a href="contact.html">Contact Us</a></li>\n' +
-'            <li><a href="donate.html">Donate</a></li>\n' +
+'            <li><a href="https://www.donorhubusa.com/donate/duny/website?" target="_blank" rel="noopener">Donate</a></li>\n' +
 '          </ul>\n' +
 '        </div>\n' +
 '        <div class="footer-col">\n' +
 '          <h4>Contact Info</h4>\n' +
-'          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>150-11 Hillside Avenue, Jamaica, NY 11432</span></div>\n' +
+'          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>150-15 Hillside Avenue, Jamaica, NY 11432</span></div>\n' +
 '          <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:+12722753869">(272) 275-3869</a></div>\n' +
 '          <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:fatwa@duny.us">fatwa@duny.us</a></div>\n' +
 '          <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon&ndash;Fri: 9:00 AM &ndash; 5:00 PM</span></div>\n' +

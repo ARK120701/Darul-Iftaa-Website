@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply — Darul Iftaa New York</title>
+  <meta name="description" content="Apply to the Iftāʾ Course or join the panel of Darul Iftaa New York." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <script src="js/layout.js"></script>
+  <script>layoutNav();</script>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pattern-bg">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Apply</span>
+      </div>
+      <h1>Apply</h1>
+      <p>Graduates of an ʿĀlim course seeking to study Iftāʾ or serve on our panel — tell us about yourself.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- INFO COLUMN -->
+        <div>
+          <h3>Apply to Darul Iftaa</h3>
+          <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.92rem;">
+            Submit the form and our office will contact you. Applications are sent directly to fatwa@duny.us.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Our Location</h4>
+              <p>150-15 Hillside Avenue, Jamaica, NY 11432</p>
+            </div>
+          </div>
+
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+12722753869">(272) 275-3869</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:fatwa@duny.us">fatwa@duny.us</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <p><a href="https://wa.me/12722753869" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Quick responses during office hours</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Office Hours</h4>
+              <p>Monday – Friday: 9:00 AM – 5:00 PM</p>
+              <p style="margin: 0;">Saturday &amp; Sunday: Closed</p>
+            </div>
+          </div>
+
+          <!-- What to Expect Card -->
+          <div class="prayer-times">
+            <h4>What to Expect</h4>
+            <p>After submitting, our office will review your application and contact you.</p>
+          </div>
+        </div>
+
+        <!-- FORM COLUMN -->
+        <div class="contact-form-card">
+          <h3>Application</h3>
+          <form id="apply-form" data-subject-prefix="New application from" action="https://formsubmit.co/ajax/fatwa@duny.us" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New application — Darul Iftaa New York" />
+            <input type="hidden" name="_replyto" id="reply-to" value="" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="form-group">
+              <label for="full-name">Full Name *</label>
+              <input type="text" id="full-name" name="Full Name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="age">Age *</label>
+              <input type="number" id="age" name="Age" class="form-control" min="16" max="99" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="Phone" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="Email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="madrasa">Madrasah You Graduated From *</label>
+              <input type="text" id="madrasa" name="Madrasah Graduated From" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="width: 100%; justify-content: center; margin-top: 1.5rem;">
+              Submit Application
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP PLACEHOLDER -->
+  <section style="padding: 64px 24px; background: var(--navy); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+    <div style="text-align: center; color: white; position: relative; z-index: 1;">
+      <h3 style="color: white; margin-bottom: 0.5rem;">Find Us in Jamaica, NY</h3>
+      <p style="color: rgba(255,255,255,0.65); margin-bottom: 1.5rem;">150-15 Hillside Avenue, Jamaica, NY 11432</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=150-15+Hillside+Avenue%2C+Jamaica%2C+NY+11432" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+        Get Directions
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <script>layoutFooter();</script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
