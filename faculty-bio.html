@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faculty Biography — Darul Iftaa New York</title>
-  <meta name="description" content="Meet the panel of Muftīs at Darul Iftaa New York who research and issue our Islamic legal rulings." />
+  <title>Faculty Biography — Darul Iftaa Darul Uloom New York</title>
+  <meta name="description" content="Meet the panel of Muftīs at Darul Iftaa Darul Uloom New York who research and issue our Islamic legal rulings." />
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +38,7 @@
             <div class="faculty-bio-card-info">
               <h2 id="bio-name"></h2>
               <p class="faculty-bio-card-title" id="bio-title"></p>
-              <span class="faculty-bio-dept-tag">Darul Iftaa New York</span>
+              <span class="faculty-bio-dept-tag">Darul Iftaa Darul Uloom New York</span>
             </div>
           </div>
         </aside>
@@ -111,7 +111,7 @@
     var id = new URLSearchParams(location.search).get('t');
     var p = FACULTY.filter(function (f) { return f.id === id; })[0];
     if (!p) {
-      document.title = 'Biography not found — Darul Iftaa New York';
+      document.title = 'Biography not found — Darul Iftaa Darul Uloom New York';
       document.getElementById('hero-name').textContent = 'Biography not found';
       document.getElementById('crumb').textContent = 'Not found';
       document.querySelector('.faculty-bio-sidebar').style.display = 'none';
@@ -124,7 +124,7 @@
         var a = document.createElement('a'); a.className = 'btn btn-outline-gold'; a.href = 'faculty-bio.html?t=' + o.id;
         a.textContent = (d[0] < 0 ? 'Previous: ' : 'Next: ') + o.name; nav.appendChild(a);
       });
-      document.title = p.name + ' \u2014 Darul Iftaa New York';
+      document.title = p.name + ' \u2014 Darul Iftaa Darul Uloom New York';
       document.getElementById('crumb').textContent = p.name;
       document.getElementById('hero-name').textContent = p.name;
       document.getElementById('bio-name').textContent = p.name;

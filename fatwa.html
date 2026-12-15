@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fatwā — Darul Iftaa New York</title>
-  <meta name="description" content="Read a Fatwā (Islamic legal ruling) issued by the muftīs of Darul Iftaa New York." />
+  <title>Fatwā — Darul Iftaa Darul Uloom New York</title>
+  <meta name="description" content="Read a Fatwā (Islamic legal ruling) issued by the muftīs of Darul Iftaa Darul Uloom New York." />
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -176,7 +176,7 @@
   }
 
   function renderFatwa(f) {
-    document.title = f.title + ' — Darul Iftaa New York';
+    document.title = f.title + ' — Darul Iftaa Darul Uloom New York';
     const cls = catClass[f.category] || 'cat-general';
     const refsHtml = (f.references || '').toString().trim();
     const refsBlock = refsHtml.replace(/<[^>]+>/g,'').trim() ? `

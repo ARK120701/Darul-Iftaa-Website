@@ -1,5 +1,5 @@
 /*
-  Firebase configuration for the Darul Iftaa New York project (dunydaruliftaa).
+  Firebase configuration for the Darul Iftaa Darul Uloom New York project (dunydaruliftaa).
 
   Still to do before the admin panel is fully live:
   1. Deploy the rules in firestore.rules to this project's Firestore

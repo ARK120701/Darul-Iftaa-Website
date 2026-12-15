@@ -417,7 +417,7 @@
     try { item = await loadOne(kind, id); } catch (e) { return fail('Could not load this document right now.'); }
     if (!item || !item.pdfUrl) return fail('This document could not be found.');
 
-    document.title = item.title + ' — Darul Iftaa New York';
+    document.title = item.title + ' — Darul Iftaa Darul Uloom New York';
     const meta = KINDS[kind].meta ? KINDS[kind].meta(item) : '';
     const backHref = kind === 'articles' ? 'articles.html' : kind === 'fatawaas' ? 'fatwa.html?slug=' + encodeURIComponent(item.slug || id) : 'magazine.html';
     head.innerHTML = `

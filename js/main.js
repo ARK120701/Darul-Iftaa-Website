@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const replyTo = document.getElementById('reply-to');
     if (replyTo) replyTo.value = askerEmail;
     const subject = contactForm.querySelector('[name="_subject"]');
-    if (subject) subject.value = (contactForm.dataset.subjectPrefix || 'New question from') + ' ' + (askerName || askerEmail || 'a visitor') + ' — Darul Iftaa New York';
+    if (subject) subject.value = (contactForm.dataset.subjectPrefix || 'New question from') + ' ' + (askerName || askerEmail || 'a visitor') + ' — Darul Iftaa Darul Uloom New York';
 
     fetch(contactForm.action, {
       method: 'POST',

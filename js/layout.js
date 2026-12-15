@@ -5,7 +5,7 @@
    then layoutNav() / layoutFooter() at the spot each belongs.
    ============================================================ */
 (function () {
-  var LOGO = '<img src="images/logo.png" alt="Darul Iftaa New York">';
+  var LOGO = '<img src="images/logo.png" alt="Darul Iftaa Darul Uloom New York">';
 
   /* Pages that belong under another nav item (so it stays highlighted). */
   var SECTION = {
@@ -72,7 +72,7 @@
 '      <div class="footer-grid">\n' +
 '        <div class="footer-brand">\n' +
 '          <div class="nav-logo" style="width:52px;height:52px;margin-bottom:1rem;">' + LOGO + '</div>\n' +
-'          <h3>Darul Iftaa New York</h3>\n' +
+'          <h3>Darul Iftaa Darul Uloom New York</h3>\n' +
 '          <p class="tagline">Dept. of Darul Uloom New York</p>\n' +
 '          <p>Providing free, confidential, and authentic Islamic legal rulings to the Muslim community of New York, rooted in the Qurʾān and Sunnah.</p>\n' +
 '        </div>\n' +
@@ -99,7 +99,7 @@
 '    </div>\n' +
 '    <div class="footer-bottom">\n' +
 '      <div class="container">\n' +
-'        <p>&copy; ' + year + ' <span>Darul Iftaa New York</span>. All rights reserved. &nbsp;|&nbsp; A department of Darul Uloom New York.</p>\n' +
+'        <p>&copy; ' + year + ' <span>Darul Iftaa Darul Uloom New York</span>. All rights reserved. &nbsp;|&nbsp; A department of Darul Uloom New York.</p>\n' +
 '      </div>\n' +
 '    </div>\n' +
 '  </footer>');
