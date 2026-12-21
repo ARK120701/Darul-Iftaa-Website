@@ -88,7 +88,7 @@
           <p class="zk-calc">$<span id="assetsForCalculation">0.00</span> − $<span id="liabilitiesForCalculation">0.00</span> = $<span id="zakatableForCalculation">0.00</span></p>
           <div class="zk-row"><span>Niṣāb Threshold</span><strong id="nisabAmount">$0.00</strong></div>
           <p id="zakatResult" class="zk-verdict">You are not obligated to pay Zakāt.</p>
-          <a href="https://www.donorhubusa.com/donate/duny/website?" target="_blank" rel="noopener" class="btn btn-gold zk-give">Give Your Zakāt</a>
+          <a id="giveZakat" href="https://www.donorhubusa.com/donate/duny/website?category=zakat" target="_blank" rel="noopener" class="btn btn-gold zk-give">Give Your Zakāt</a>
           <p class="zk-muted">This calculator is a guide only. For your specific situation, please <a href="contact.html?subject=fatwa">ask a Muftī</a>.</p>
         </aside>
 
@@ -103,6 +103,7 @@
   <script>
     var SILVER_GRAMS = 612.36;
     var ZAKAT_RATE = 0.025;
+    var DONORHUB_ZAKAT_BASE = 'https://www.donorhubusa.com/donate/duny/website?category=zakat';
     var el = function (id) { return document.getElementById(id); };
     var amountInputs = document.querySelectorAll('input[type="text"]');
 
@@ -134,10 +135,13 @@
       updateNisabDisplay();
 
       var result = el('zakatResult');
+      var giveLink = el('giveZakat');
       if (nisab > 0 && zakatable >= nisab) {
         result.textContent = 'Zakāt due: $' + fmt(zakatable * ZAKAT_RATE) + ' (2.5% of zakātable wealth)';
         result.className = 'zk-verdict due';
+        giveLink.href = DONORHUB_ZAKAT_BASE + '&amount=' + encodeURIComponent((zakatable * ZAKAT_RATE).toFixed(2));
       } else {
+        giveLink.href = DONORHUB_ZAKAT_BASE;
         result.textContent = 'You are not obligated to pay Zakāt.';
         result.className = 'zk-verdict';
       }
