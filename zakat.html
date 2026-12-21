@@ -89,6 +89,7 @@
           <div class="zk-row"><span>Niṣāb Threshold</span><strong id="nisabAmount">$0.00</strong></div>
           <p id="zakatResult" class="zk-verdict">You are not obligated to pay Zakāt.</p>
           <a id="giveZakat" href="https://www.donorhubusa.com/donate/duny/website?category=zakat" target="_blank" rel="noopener" class="btn btn-gold zk-give">Give Your Zakāt</a>
+          <p id="giveNote" class="zk-muted" style="display:none;margin:-0.25rem 0 1rem;text-align:center;"></p>
           <p class="zk-muted">This calculator is a guide only. For your specific situation, please <a href="contact.html?subject=fatwa">ask a Muftī</a>.</p>
         </aside>
 
@@ -103,6 +104,7 @@
   <script>
     var SILVER_GRAMS = 612.36;
     var ZAKAT_RATE = 0.025;
+    var zakatDue = 0;
     var DONORHUB_ZAKAT_BASE = 'https://www.donorhubusa.com/donate/duny/website?category=zakat';
     var el = function (id) { return document.getElementById(id); };
     var amountInputs = document.querySelectorAll('input[type="text"]');
@@ -139,8 +141,13 @@
       if (nisab > 0 && zakatable >= nisab) {
         result.textContent = 'Zakāt due: $' + fmt(zakatable * ZAKAT_RATE) + ' (2.5% of zakātable wealth)';
         result.className = 'zk-verdict due';
+        zakatDue = zakatable * ZAKAT_RATE;
+        el('giveNote').style.display = 'block';
+        el('giveNote').textContent = 'Clicking Give copies $' + fmt(zakatDue) + ' to your clipboard. On the next page, choose "Other" and paste it.';
         giveLink.href = DONORHUB_ZAKAT_BASE + '&amount=' + encodeURIComponent((zakatable * ZAKAT_RATE).toFixed(2));
       } else {
+        zakatDue = 0;
+        el('giveNote').style.display = 'none';
         giveLink.href = DONORHUB_ZAKAT_BASE;
         result.textContent = 'You are not obligated to pay Zakāt.';
         result.className = 'zk-verdict';
@@ -188,6 +195,14 @@
       });
     });
     el('pricePerGram').addEventListener('input', calculateZakat);
+
+    el('giveZakat').addEventListener('click', function () {
+      if (zakatDue > 0 && navigator.clipboard) {
+        navigator.clipboard.writeText(zakatDue.toFixed(2)).then(function () {
+          el('giveNote').textContent = '$' + fmt(zakatDue) + ' copied — choose "Other" on the donation page and paste it.';
+        }).catch(function () {});
+      }
+    });
 
     calculateZakat();
     fetchSilverPrice();
