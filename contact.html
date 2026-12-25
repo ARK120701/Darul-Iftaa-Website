@@ -98,7 +98,8 @@
 
         <!-- FORM COLUMN -->
         <div class="contact-form-card">
-          <h3>Submit Your Question</h3>
+          <h3 id="form-heading">Submit Your Question</h3>
+          <p class="form-note"><i class="fas fa-lock" aria-hidden="true"></i> Free and confidential. Your name and email are only used to reply to you.</p>
           <form id="contact-form" action="https://formsubmit.co/ajax/fatwa@duny.us" method="POST" novalidate>
             <input type="hidden" name="_subject" value="New question — Darul Iftaa Darul Uloom New York" />
             <input type="hidden" name="_replyto" id="reply-to" value="" />
@@ -131,6 +132,8 @@
                 <option value="Oaths & Vows">Oaths &amp; Vows</option>
                 <option value="General">General</option>
                 <option value="Prohibition & Permissibility">Prohibition &amp; Permissibility</option>
+                <option value="Service enquiry">Service enquiry (contracts, finance, mediation)</option>
+                <option value="Not sure">Not sure</option>
               </select>
             </div>
             <div class="form-group">
@@ -162,5 +165,20 @@
   <script>layoutFooter();</script>
 
   <script src="js/main.js"></script>
+  <script>
+  // Links from the Services list arrive as ?subject=service&service=<name>: preselect the
+  // category and start the message with the service so the office knows what it is about.
+  (function () {
+    const p = new URLSearchParams(location.search);
+    if (p.get('subject') !== 'service') return;
+    const service = (p.get('service') || '').slice(0, 80);
+    document.getElementById('form-heading').textContent = 'Service Enquiry';
+    document.getElementById('category').value = 'Service enquiry';
+    document.querySelector('label[for="question"]').textContent = 'Your Message *';
+    const q = document.getElementById('question');
+    if (service) q.value = 'Service: ' + service + '\n\n';
+    q.placeholder = 'Tell us briefly what you need help with...';
+  })();
+  </script>
 </body>
 </html>

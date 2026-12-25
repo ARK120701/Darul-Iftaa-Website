@@ -17,27 +17,25 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Hamburger / Mobile nav ---- */
   const hamburger = document.querySelector('.hamburger');
   const mobileNav = document.querySelector('.mobile-nav');
-  hamburger?.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav?.classList.toggle('open');
+  function setMenu(open) {
+    hamburger?.classList.toggle('open', open);
+    mobileNav?.classList.toggle('open', open);
+    hamburger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  hamburger?.addEventListener('click', () => setMenu(!mobileNav?.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileNav?.classList.contains('open')) { setMenu(false); hamburger?.focus(); }
   });
 
   /* ---- Close mobile nav on link click ---- */
   document.querySelectorAll('.mobile-nav a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger?.classList.remove('open');
-      mobileNav?.classList.remove('open');
-    });
+    link.addEventListener('click', () => setMenu(false));
   });
 
-  /* ---- Active nav link ---- */
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-      link.classList.add('active');
-    }
-  });
+  /* ---- Arabic text: tell screen readers which language it is ---- */
+  document.querySelectorAll('.arabic, .hero-arabic, .fatwa-arabic-title, .fatwa-answer-arabic, .syl-sum-ar, .faculty-bio-card-arabic, .books-title')
+    .forEach(el => { if (!el.hasAttribute('lang')) el.setAttribute('lang', 'ar'); });
 
   /* ---- Donate form: amount selection ---- */
   const customAmtInput = document.getElementById('custom-amount');

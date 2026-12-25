@@ -15,7 +15,7 @@
   function mark(el) {
     el.setAttribute('dir', 'auto');
     const m = el.textContent.match(LETTER_RE);
-    if (m && AR_RE.test(m[0])) el.classList.add('ar-line');
+    if (m && AR_RE.test(m[0])) { el.classList.add('ar-line'); el.setAttribute('lang', 'ar'); }
   }
 
   // Fatwa/article text comes from the database as HTML. Sanitize it before it is ever
