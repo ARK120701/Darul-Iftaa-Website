@@ -178,6 +178,7 @@
 
   <script src="js/main.js"></script>
   <script src="js/labels.js"></script>
+  <script src="js/bookmarks.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/fatwa-data.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js" defer></script>
@@ -195,6 +196,8 @@
       const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const plain = html => (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
       document.getElementById('recent-grid').innerHTML = recent.map(f => `
+        <div class="fatwa-card-wrap">
+        ${DunyBookmarks.button(f)}
         <a href="fatwa.html?slug=${encodeURIComponent(f.slug)}" class="fatwa-card">
           <div class="fatwa-card-body">
             <div class="fatwa-card-top">
@@ -204,7 +207,9 @@
             <h3 dir="auto">${esc(String(f.title || '').replace(/^\s*title\s*:\s*/i, ''))}</h3>
             <p class="fatwa-excerpt" dir="auto">${esc(plain(f.question))}</p>
           </div>
-        </a>`).join('');
+        </a>
+        </div>`).join('');
+      DunyBookmarks.bind(document.getElementById('recent-grid'));
       document.getElementById('recent-section').hidden = false;
     } catch (e) { /* leave the section hidden */ }
   });

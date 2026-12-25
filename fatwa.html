@@ -88,7 +88,8 @@
     .fatwa-pager-text { min-width: 0; }
     .fatwa-pager-label { font-size: .68rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
     .fatwa-pager-title { font-size: .9rem; font-weight: 600; color: var(--navy); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .fatwa-number { font-size: 1.5rem; line-height: 1; margin-bottom: 12px; }
+    .fatwa-number { font-size: 1.5rem; line-height: 1; margin: 0; }
+    .fatwa-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; min-height: 40px; }
     .fatwa-answer-body .ar-line, .fatwa-question-text .ar-line { font-size: 1.25em; line-height: 2.1; }
   </style>
 </head>
@@ -117,7 +118,9 @@
   <script>layoutFooter();</script>
 
   <script src="js/main.js"></script>
+  <script src="js/bookmarks.js"></script>
   <script>
+  DunyBookmarks.bind(document);
   const catClass = {
     'Salah':'cat-salah','Zakaat':'cat-zakaat','Sawm':'cat-sawm','Sawm (Fasting)':'cat-sawm',
     'Business & Finance':'cat-business','Food & Drink':'cat-food','Marriage & Family':'cat-marriage',
@@ -176,7 +179,7 @@
   }
 
   function renderFatwa(f) {
-    document.title = f.title + ' — Darul Iftaa Darul Uloom New York';
+    document.title = String(f.title || '').replace(/^\s*title\s*:\s*/i, '') + ' — Darul Iftaa Darul Uloom New York';
     const cls = catClass[f.category] || 'cat-general';
     const refsHtml = (f.references || '').toString().trim();
     const refsBlock = refsHtml.replace(/<[^>]+>/g,'').trim() ? `
@@ -184,8 +187,11 @@
       <div class="refs-body">${DunyBidi.wrap(refsHtml)}</div>` : '';
 
     document.getElementById('fatwa-detail').innerHTML = `
-      <p class="fatwa-number vol-no" id="fatwa-number"></p>
-      <h1 class="fatwa-detail-title">${esc(f.title)}</h1>
+      <div class="fatwa-top">
+        <p class="fatwa-number vol-no" id="fatwa-number"></p>
+        ${DunyBookmarks.button(f, true)}
+      </div>
+      <h1 class="fatwa-detail-title">${esc(String(f.title || '').replace(/^\s*title\s*:\s*/i, ''))}</h1>
 
       <div class="fatwa-question-box">
         <span class="question-label">The Question</span>
@@ -231,6 +237,7 @@
 
         <div class="fatwa-share">
           <a href="iftaa.html"><i class="fas fa-arrow-left"></i> Back to Fatāwā</a>
+          <a href="iftaa.html?saved=1"><i class="fa-regular fa-bookmark"></i> My saved fatāwā</a>
         </div>
       </div>`;
   }

@@ -95,7 +95,7 @@
         '<p>Free, confidential and authentic Islamic legal rulings for the Muslim community of New York, rooted in the Qurʾān and Sunnah.</p>' +
       '</div>' +
       '<div class="footer-col"><h4>Fatāwā &amp; Tools</h4><ul>' +
-        list([['iftaa.html', 'Browse Fatāwā'], [ASK, 'Ask a Question'], ['zakat.html', 'Zakat Calculator'], ['library.html', 'Library'], ['articles.html', 'Research Papers'], ['magazine.html', 'Monthly Magazine'], ['events.html', 'Events']]) +
+        list([['iftaa.html', 'Browse Fatāwā'], ['iftaa.html?saved=1', 'My Saved Fatāwā'], [ASK, 'Ask a Question'],['zakat.html', 'Zakat Calculator'], ['library.html', 'Library'], ['articles.html', 'Research Papers'], ['magazine.html', 'Monthly Magazine'], ['events.html', 'Events']]) +
       '</ul></div>' +
       '<div class="footer-col"><h4>About</h4><ul>' +
         list([['about.html', 'About Us'], ['faculty.html', 'Faculty'], ['graduates.html', 'Graduates'], ['iftaa-course.html', 'Iftāʾ Course'], ['contact.html', 'Contact Us']]) +

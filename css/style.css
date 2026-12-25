@@ -1437,7 +1437,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
 /* Fatwa cards (archive + homepage) */
 .fatwa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
 .fatwa-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: var(--transition); display: flex; flex-direction: column; color: inherit; }
-.fatwa-card:hover { border-color: var(--gold-dark); color: inherit; transform: translateY(-2px); }
+.fatwa-card:hover { border-color: var(--gold-dark); color: inherit; }
+.fatwa-card-wrap { transition: transform .15s var(--ease); }
+.fatwa-card-wrap:hover { transform: translateY(-2px); }
 .fatwa-card-body { padding: 20px 20px 16px; flex: 1; display: flex; flex-direction: column; }
 .fatwa-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
 .fatwa-cat-badge { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: var(--radius); margin-bottom: 0.75rem; }
@@ -1481,6 +1483,27 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
 .suggest-open { font-size: 0.8125rem; color: var(--gold-dark); font-weight: 600; }
 .suggest-open i { font-size: 0.7rem; margin-left: 2px; }
 .suggest-foot { margin: 12px 0 0; font-size: 0.875rem; color: var(--text-muted); }
+
+/* Bookmarks (js/bookmarks.js) */
+.fatwa-card-wrap { position: relative; display: flex; }
+.fatwa-card-wrap > .fatwa-card { flex: 1; min-width: 0; }
+.fatwa-card-wrap .fatwa-card-top { padding-right: 44px; }
+.fatwa-card-wrap > .save-btn { position: absolute; top: 12px; right: 12px; z-index: 1; }
+.save-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--white); color: var(--text-muted); font-size: 1rem; transition: var(--transition); }
+.save-btn:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
+.save-btn[aria-pressed="true"] { color: var(--gold-dark); border-color: var(--gold-light); background: var(--gold-pale); }
+.save-btn-text { width: auto; height: 40px; padding: 0 16px; border-radius: var(--radius); font-weight: 600; font-size: 0.9375rem; }
+.results-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.saved-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0.5rem 0.875rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--text-body); font-size: 0.875rem; font-weight: 600; }
+.saved-toggle:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
+.saved-toggle[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.saved-toggle[aria-pressed="true"] i { color: var(--gold-light); }
+.saved-count { min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--off-white); color: var(--navy); font-size: 0.8125rem; line-height: 22px; text-align: center; }
+.saved-toggle[aria-pressed="true"] .saved-count { background: rgba(255,255,255,0.15); color: #fff; }
+.save-toast { position: fixed; left: 50%; bottom: 24px; z-index: 1500; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: var(--radius-lg); background: var(--navy); color: #fff; font-size: 0.9375rem; box-shadow: var(--shadow-lg); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.save-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.save-toast i { color: var(--gold-light); margin-right: 4px; }
+.save-toast a { color: var(--gold-light); font-weight: 600; text-decoration: underline; margin-left: 6px; }
 
 /* Answer tracker (track.html, js/tracker.js) */
 .track-wrap { max-width: 760px; }

@@ -16,6 +16,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="js/bidi.js"></script>
   <script src="js/labels.js"></script>
+  <script src="js/bookmarks.js"></script>
   <script src="js/docx-lines.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -280,12 +281,17 @@
       <p class="upload-note">We are uploading our fatāwā from the past ten years — more are added regularly.</p>
       <div class="results-bar">
         <p class="results-count">Showing <strong id="result-count">0</strong> <span id="result-noun">fatāwā</span></p>
-        <select class="sort-select" id="sort-select">
+        <div class="results-tools">
+        <button type="button" class="saved-toggle" id="saved-toggle" aria-pressed="false">
+          <i class="fa-regular fa-bookmark" aria-hidden="true"></i> Saved <span class="saved-count" id="saved-count">0</span>
+        </button>
+        <select class="sort-select" id="sort-select" aria-label="Sort fatāwā">
           <option value="newest">Recently Added First</option>
           <option value="number">Number (1, 2, 3…)</option>
           <option value="oldest">Oldest First</option>
           <option value="az">A–Z</option>
         </select>
+        </div>
       </div>
 
       <!-- Active keyword filter indicator -->
@@ -326,6 +332,7 @@
   let activeKeyword  = null;
   let searchQuery    = '';
   let sortOrder      = 'newest';
+  let showSaved      = false;  // "Saved" filter: only fatāwā bookmarked in this browser
   let serialMap      = {};   // slug -> stable archive number, oldest fatwa = No. 1
 
   // ── Stable serial numbers: oldest fatwa first, independent of the sort/filter in view ──
@@ -398,6 +405,7 @@
     if (activeCategory !== 'all') p.set('cat', activeCategory);
     if (activeKeyword) p.set('kw', activeKeyword);
     if (sortOrder !== 'newest') p.set('sort', sortOrder);
+    if (showSaved) p.set('saved', '1');
     const qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
   }
@@ -415,7 +423,10 @@
 
     const num = serialMap[f.slug];
 
+    // The save button sits beside the link (a button can't go inside a link).
     return `
+      <div class="fatwa-card-wrap">
+      ${DunyBookmarks.button(f)}
       <a href="fatwa.html?slug=${encodeURIComponent(f.slug)}" class="fatwa-card">
         <div class="fatwa-card-body">
           <div class="fatwa-card-top">
@@ -433,7 +444,8 @@
             ${writtenBy}
           </div>
         </div>
-      </a>`;
+      </a>
+      </div>`;
   }
 
   // ── Filter & render ───────────────────────────────────────────────────────
@@ -461,10 +473,23 @@
       list = list.filter(f => searchText(f).includes(q));
     }
 
+    if (showSaved) {
+      const saved = DunyBookmarks.slugs();
+      list = list.filter(f => saved.has(f.slug));
+    }
+
     const grid = document.getElementById('fatwa-grid');
     document.getElementById('result-count').textContent = list.length;
-    document.getElementById('result-noun').textContent = list.length === 1 ? 'fatwā' : 'fatāwā';
+    document.getElementById('result-noun').textContent = (list.length === 1 ? 'fatwā' : 'fatāwā') + (showSaved ? ' saved' : '');
 
+    if (!list.length && showSaved && !DunyBookmarks.count()) {
+      grid.innerHTML = `<div class="no-results">
+        <i class="fa-regular fa-bookmark"></i>
+        <h3>No saved fatāwā yet</h3>
+        <p>Tap the <i class="fa-regular fa-bookmark" aria-label="bookmark"></i> on any ruling to keep it here. Saved fatāwā stay in this browser.</p>
+      </div>`;
+      return;
+    }
     if (!list.length) {
       grid.innerHTML = `<div class="no-results">
         <i class="fas fa-scroll"></i>
@@ -562,6 +587,22 @@
     renderFatwas(); syncUrl();
   });
 
+  // ── Saved (bookmarked) fatāwā ──
+  const savedToggle = document.getElementById('saved-toggle');
+  function setShowSaved(on) {
+    showSaved = on;
+    savedToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    savedToggle.querySelector('i').className = (on ? 'fa-solid' : 'fa-regular') + ' fa-bookmark';
+  }
+  function updateSavedCount() { document.getElementById('saved-count').textContent = DunyBookmarks.count(); }
+  savedToggle.addEventListener('click', () => { setShowSaved(!showSaved); renderFatwas(); syncUrl(); });
+  DunyBookmarks.bind(document.getElementById('fatwa-grid'));
+  DunyBookmarks.onChange(() => {
+    updateSavedCount();
+    if (showSaved && allFatwas.length) renderFatwas();   // an un-saved card leaves the Saved view
+  });
+  updateSavedCount();
+
   // Restore state from the address bar (?q=, ?cat=, ?kw=, ?sort=), e.g. from the homepage search.
   (function () {
     const p = new URLSearchParams(window.location.search);
@@ -576,6 +617,7 @@
       document.getElementById('active-keyword-label').textContent = activeKeyword;
       document.getElementById('filter-banner').classList.add('visible');
     }
+    if (p.get('saved') === '1') setShowSaved(true);
     const s = p.get('sort');
     if (s && ['newest', 'number', 'oldest', 'az'].includes(s)) {
       sortOrder = s;
