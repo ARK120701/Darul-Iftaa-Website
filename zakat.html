@@ -196,12 +196,28 @@
     });
     el('pricePerGram').addEventListener('input', calculateZakat);
 
-    el('giveZakat').addEventListener('click', function () {
-      if (zakatDue > 0 && navigator.clipboard) {
-        navigator.clipboard.writeText(zakatDue.toFixed(2)).then(function () {
-          el('giveNote').textContent = '$' + fmt(zakatDue) + ' copied — choose "Other" on the donation page and paste it.';
-        }).catch(function () {});
-      }
+    // Copy synchronously (before the new tab steals focus), then open the donation page.
+    function copyText(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      return ok;
+    }
+    el('giveZakat').addEventListener('click', function (e) {
+      if (zakatDue <= 0) return;
+      e.preventDefault();
+      var amt = zakatDue.toFixed(2);
+      copyText(amt);
+      el('giveNote').textContent = '$' + fmt(zakatDue) + ' copied — choose "Other" on the donation page and paste it (Ctrl+V / ⌘V).';
+      window.open(this.href, '_blank', 'noopener');
     });
 
     calculateZakat();
