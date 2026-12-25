@@ -139,6 +139,7 @@
             <div class="form-group">
               <label for="question">Your Question *</label>
               <textarea id="question" name="Question" class="form-control" placeholder="Write your question in as much detail as possible..." required></textarea>
+              <div class="suggest-panel" id="suggest-panel" aria-live="polite" hidden></div>
             </div>
             <button type="submit" class="btn btn-gold btn-lg" style="width: 100%; justify-content: center; margin-top: 1.5rem;">
               Submit Question
@@ -179,6 +180,23 @@
     if (service) q.value = 'Service: ' + service + '\n\n';
     q.placeholder = 'Tell us briefly what you need help with...';
   })();
+  </script>
+  <script src="js/labels.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/fatwa-data.js"></script>
+  <script src="js/suggest.js"></script>
+  <script>
+  // While someone types a question, show published fatāwā that may already answer it.
+  // Not for service enquiries (contracts, mediation, ...), which aren't in the archive.
+  DunySuggest.attach(document.getElementById('question'), document.getElementById('suggest-panel'), {
+    enabled: () => document.getElementById('category').value !== 'Service enquiry'
+  });
+  document.getElementById('category').addEventListener('change', function () {
+    if (this.value === 'Service enquiry') document.getElementById('suggest-panel').hidden = true;
+  });
+  document.getElementById('contact-form').addEventListener('reset', () => {
+    document.getElementById('suggest-panel').hidden = true;
+  });
   </script>
 </body>
 </html>

@@ -1466,6 +1466,22 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
 .form-note { display: flex; gap: 8px; align-items: baseline; font-size: 0.875rem; color: var(--text-muted); margin: -0.75rem 0 1.5rem; }
 .form-note i { color: var(--gold-dark); }
 
+/* Suggested answers on the Ask form (js/suggest.js) */
+.suggest-panel { margin-top: 12px; padding: 16px; background: var(--gold-pale); border: 1px solid var(--gold-light); border-radius: var(--radius-lg); animation: suggest-in .2s var(--ease); }
+@keyframes suggest-in { from { opacity: 0; transform: translateY(-4px); } }
+.suggest-head { display: flex; gap: 8px; align-items: baseline; margin: 0 0 12px; font-size: 0.9375rem; font-weight: 600; color: var(--navy); }
+.suggest-head i { color: var(--gold-dark); }
+.suggest-list { display: flex; flex-direction: column; gap: 8px; }
+.suggest-list a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); color: inherit; }
+.suggest-list a:hover { border-color: var(--gold-dark); }
+.suggest-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.suggest-meta .fatwa-cat-badge { margin: 0; }
+.suggest-list strong { color: var(--navy); font-size: 1rem; line-height: 1.35; }
+.suggest-excerpt { font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.suggest-open { font-size: 0.8125rem; color: var(--gold-dark); font-weight: 600; }
+.suggest-open i { font-size: 0.7rem; margin-left: 2px; }
+.suggest-foot { margin: 12px 0 0; font-size: 0.875rem; color: var(--text-muted); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
