@@ -37,6 +37,26 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Answer tracker: tracking/{ref} = { status, category, created, updated }. No personal data.
+    // Anyone holding a reference number may read that one ticket (no listing). The Ask form may
+    // create a ticket only in the "received" state with a well-formed reference; it cannot
+    // overwrite an existing one (that would be an update). Only admins move a ticket along.
+    match /tracking/{ref} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if ref.matches('^DI-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$')
+        && request.resource.data.keys().hasOnly(['status', 'category', 'created', 'updated'])
+        && request.resource.data.status == 'received'
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 60
+        && request.resource.data.created == request.time
+        && request.resource.data.updated == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['status', 'category', 'created', 'updated'])
+        && request.resource.data.status in ['received', 'research', 'review', 'answered'];
+      allow delete: if isAdmin();
+    }
+
     // Deny everything else by default.
     match /{document=**} {
       allow read, write: if false;

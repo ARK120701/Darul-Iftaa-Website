@@ -1482,6 +1482,57 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible, 
 .suggest-open i { font-size: 0.7rem; margin-left: 2px; }
 .suggest-foot { margin: 12px 0 0; font-size: 0.875rem; color: var(--text-muted); }
 
+/* Answer tracker (track.html, js/tracker.js) */
+.track-wrap { max-width: 760px; }
+.track-preview { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 10px 14px; margin-bottom: 24px; background: var(--gold-pale); border: 1px dashed var(--gold-dark); border-radius: var(--radius); font-size: 0.875rem; color: var(--navy); }
+.track-preview a { margin-left: auto; color: var(--gold-dark); font-weight: 600; text-decoration: underline; }
+.track-form label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.track-form-row { display: flex; gap: 12px; }
+.track-form-row .form-control { flex: 1; min-height: 48px; font-family: 'EB Garamond', Garamond, serif; font-size: 1.25rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.track-error { margin: 12px 0 0; color: #A32A1F; font-size: 0.9375rem; }
+.track-loading { margin-top: 24px; color: var(--text-muted); }
+.track-card { margin-top: 32px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow); }
+.track-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.track-card-ref { font-size: 1.5rem; margin: 0; }
+.track-card-meta { margin: 0; font-size: 0.875rem; color: var(--text-muted); }
+.track-steps { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.track-step { position: relative; display: flex; gap: 16px; padding-bottom: 24px; }
+.track-step:last-child { padding-bottom: 0; }
+.track-step:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--border); }
+.track-step.done:not(:last-child)::before { background: var(--gold-dark); }
+.track-dot { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; border: 2px solid var(--border); background: var(--white); color: var(--text-muted); }
+.track-step.done .track-dot { background: var(--gold-dark); border-color: var(--gold-dark); color: #fff; font-size: 0.9rem; }
+.track-step.current .track-dot { border-color: var(--navy); background: var(--navy); color: var(--gold-light); box-shadow: 0 0 0 4px var(--gold-ring); }
+.track-step h3 { font-size: 1.0625rem; margin: 8px 0 2px; }
+.track-step.todo h3 { color: var(--text-muted); font-weight: 500; }
+.track-step p { margin: 0; color: var(--text-muted); font-size: 0.9375rem; }
+.track-tip { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-muted); }
+.track-tip a { color: var(--gold-dark); text-decoration: underline; }
+.track-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; padding: 14px; background: var(--off-white); border-radius: var(--radius); }
+.track-set span { font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-right: 4px; }
+.track-set .btn { min-height: 36px; padding: 6px 14px; font-size: 0.875rem; }
+.track-admin { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--navy); }
+.track-admin h2 { font-size: 1.375rem; margin-bottom: 4px; }
+.track-admin-note { font-size: 0.875rem; color: var(--text-muted); }
+.track-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9375rem; background: var(--white); }
+.track-table th, .track-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.track-table th { font-size: 0.8125rem; color: var(--text-muted); font-weight: 600; }
+.track-open { font-size: 1.05rem; text-decoration: underline; text-underline-offset: 3px; }
+.track-open:hover { color: var(--navy); }
+/* Confirmation under the Ask form */
+.track-confirm { margin-top: 20px; padding: 20px; background: var(--gold-pale); border: 1px solid var(--gold-light); border-radius: var(--radius-lg); text-align: center; }
+.track-confirm-head { font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.track-confirm-head i { color: #1E6B3A; }
+.track-ref { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.track-ref .vol-no { font-size: 1.75rem; letter-spacing: 0.04em; }
+.track-ref .btn { min-height: 34px; padding: 4px 12px; font-size: 0.875rem; }
+.track-confirm p:not(.track-confirm-head):not(.track-ref) { font-size: 0.9375rem; color: var(--text-body); margin-bottom: 12px; }
+@media (max-width: 560px) {
+  .track-form-row { flex-direction: column; }
+  .track-card { padding: 20px; }
+  .track-table th:nth-child(2), .track-table td:nth-child(2) { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }

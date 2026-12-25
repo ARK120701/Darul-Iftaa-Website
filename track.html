@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Question — Darul Iftaa Darul Uloom New York</title>
+  <meta name="description" content="Check how far along your question to Darul Iftaa Darul Uloom New York is, using your reference number." />
+  <!-- Not launched yet (TRACKER_ENABLED is false): keep search engines away. Remove at launch. -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <script src="js/layout.js"></script>
+  <script>layoutNav();</script>
+
+  <main>
+  <section class="page-hero pattern-bg">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <span>Track Your Question</span>
+      </div>
+      <h1>Track Your Question</h1>
+      <p>Enter the reference number you received when you sent your question.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container track-wrap">
+
+      <!-- Shown while the tracker is switched off -->
+      <div id="tracker-off" class="coming-soon-banner" hidden>
+        <h2>Not available yet</h2>
+        <p>Question tracking is coming soon. In the meantime, our office replies to every question by email, usually within 1–2 weeks.</p>
+        <a href="contact.html?subject=fatwa" class="btn btn-gold">Ask a Question</a>
+      </div>
+
+      <div id="tracker-on" hidden>
+        <p class="track-preview" id="track-preview" hidden>
+          <i class="fas fa-eye" aria-hidden="true"></i> Preview mode: the tracker is only switched on in this browser.
+          <a href="track.html?preview=0">Turn preview off</a>
+        </p>
+
+        <form class="track-form" id="track-form" novalidate>
+          <label for="track-ref">Reference number</label>
+          <div class="track-form-row">
+            <input type="text" id="track-ref" class="form-control" placeholder="DI-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button type="submit" class="btn btn-gold btn-lg">Check status</button>
+          </div>
+          <p class="track-error" id="track-error" role="alert" hidden></p>
+        </form>
+
+        <div id="track-result" aria-live="polite"></div>
+
+        <!-- Admins only (signed in on the Fatāwā page): move questions along -->
+        <div class="track-admin" id="track-admin" hidden>
+          <h2>Office: open questions</h2>
+          <p class="track-admin-note">Only visible to signed-in admins. Click a reference to open it, then set its status.</p>
+          <div id="track-admin-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <script>layoutFooter();</script>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/tracker.js"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    if (params.get('preview') === '1') DunyTracker.setPreview(true);
+    if (params.get('preview') === '0') DunyTracker.setPreview(false);
+
+    if (!DunyTracker.enabled()) { $('tracker-off').hidden = false; return; }
+    $('tracker-on').hidden = false;
+    if (typeof TRACKER_ENABLED === 'undefined' || !TRACKER_ENABLED) $('track-preview').hidden = false;
+
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = d => d ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+    const NUMERALS = ['I', 'II', 'III', 'IV'];
+    let isAdmin = false;
+    let current = null;
+
+    function showError(msg) { $('track-error').textContent = msg; $('track-error').hidden = !msg; }
+
+    function render(t) {
+      current = t;
+      const at = Math.max(0, DunyTracker.STEPS.findIndex(s => s.id === t.status));
+      const steps = DunyTracker.STEPS.map((s, i) => {
+        const state = i < at ? 'done' : i === at ? 'current' : 'todo';
+        return '<li class="track-step ' + state + '"' + (state === 'current' ? ' aria-current="step"' : '') + '>' +
+          '<span class="track-dot vol-no">' + (state === 'done' ? '<i class="fas fa-check" aria-hidden="true"></i>' : NUMERALS[i]) + '</span>' +
+          '<div><h3>' + s.label + '</h3>' + (state === 'current' ? '<p>' + s.text + '</p>' : '') + '</div></li>';
+      }).join('');
+      const adminControls = isAdmin
+        ? '<div class="track-set"><span>Set status:</span>' + DunyTracker.STEPS.map(s =>
+            '<button type="button" class="btn ' + (s.id === t.status ? 'btn-navy' : 'btn-outline-gold') + '" data-status="' + s.id + '"' +
+            (s.id === t.status ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + s.label + '</button>').join('') + '</div>'
+        : '';
+      $('track-result').innerHTML =
+        '<div class="track-card">' +
+          '<div class="track-card-head">' +
+            '<p class="vol-no track-card-ref">' + esc(t.ref) + '</p>' +
+            '<p class="track-card-meta">' + (t.category ? esc(t.category) + ' · ' : '') + 'Sent ' + esc(fmt(t.created)) +
+              (t.updated && t.status !== 'received' ? ' · Updated ' + esc(fmt(t.updated)) : '') + '</p>' +
+          '</div>' +
+          '<ol class="track-steps">' + steps + '</ol>' +
+          (t.status === 'answered'
+            ? '<p class="track-tip">Can’t find the email? Check your spam folder, or <a href="contact.html">contact us</a> with your reference number.</p>'
+            : '<p class="track-tip">Most questions are answered within 1–2 weeks. Detailed questions can take longer.</p>') +
+          adminControls +
+        '</div>';
+      $('track-result').querySelectorAll('[data-status]').forEach(b => b.addEventListener('click', () => changeStatus(b.dataset.status)));
+    }
+
+    async function lookup(raw, fromUrl) {
+      showError('');
+      const ref = DunyTracker.normalizeRef(raw);
+      if (!ref) {
+        if (!fromUrl) showError('That doesn’t look like a reference number. It should look like DI-7KQ4-M9XP.');
+        return;
+      }
+      $('track-ref').value = ref;
+      history.replaceState(null, '', location.pathname + '?ref=' + encodeURIComponent(ref));
+      $('track-result').innerHTML = '<p class="track-loading"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Checking…</p>';
+      try {
+        const t = await DunyTracker.getTicket(ref);
+        if (!t) {
+          $('track-result').innerHTML = '';
+          showError('We couldn’t find ' + ref + '. Check the number and try again. A question sent in the last minute may not show up yet.');
+          return;
+        }
+        render(t);
+      } catch (e) {
+        $('track-result').innerHTML = '';
+        showError('Couldn’t check right now. Please try again in a moment.');
+      }
+    }
+
+    async function changeStatus(status) {
+      if (!current || status === current.status) return;
+      try {
+        await DunyTracker.setStatus(current.ref, status);
+        render(await DunyTracker.getTicket(current.ref));
+        loadAdminList();
+      } catch (e) { alert('Could not update the status: ' + e.message); }
+    }
+
+    async function loadAdminList() {
+      try {
+        const open = await DunyTracker.listOpen();
+        const label = id => (DunyTracker.STEPS.find(s => s.id === id) || {}).label || id;
+        $('track-admin-list').innerHTML = open.length
+          ? '<table class="track-table"><thead><tr><th>Reference</th><th>Category</th><th>Sent</th><th>Status</th></tr></thead><tbody>' +
+            open.map(t => '<tr><td><button type="button" class="track-open vol-no" data-ref="' + esc(t.ref) + '">' + esc(t.ref) + '</button></td>' +
+              '<td>' + esc(t.category) + '</td><td>' + esc(fmt(t.created)) + '</td><td>' + esc(label(t.status)) + '</td></tr>').join('') +
+            '</tbody></table>'
+          : '<p class="track-admin-note">No open questions. Everything has been answered.</p>';
+        $('track-admin-list').querySelectorAll('.track-open').forEach(b => b.addEventListener('click', () => {
+          lookup(b.dataset.ref);
+          $('track-form').scrollIntoView({ behavior: 'smooth' });
+        }));
+      } catch (e) {
+        $('track-admin-list').innerHTML = '<p class="track-admin-note">Could not load open questions. Have the “tracking” rules in firestore.rules been published?</p>';
+      }
+    }
+
+    $('track-form').addEventListener('submit', e => { e.preventDefault(); lookup($('track-ref').value); });
+    if (params.get('ref')) lookup(params.get('ref'), true);
+
+    // Admins (signed in via the lock on the Fatāwā page) get the office tools.
+    DunyTracker.currentAdmin().then(user => {
+      if (!user) return;
+      isAdmin = true;
+      $('track-admin').hidden = false;
+      loadAdminList();
+      if (current) render(current);
+    }).catch(() => {});
+  })();
+  </script>
+</body>
+</html>

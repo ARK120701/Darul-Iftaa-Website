@@ -38,6 +38,15 @@ const FIREBASE_CONFIG = {
 const STORAGE_ENABLED = false;
 
 /*
+  Answer tracker (track.html + reference numbers on the Ask form). Built but switched
+  OFF: while false the Ask form behaves exactly as before and track.html is not linked
+  anywhere. To try it privately, visit track.html?preview=1 (turns it on in that browser
+  only; track.html?preview=0 turns it off again). Before switching it on for everyone,
+  publish the "tracking" rules in firestore.rules.
+*/
+const TRACKER_ENABLED = false;
+
+/*
   Only these accounts may use the admin lock on any page. This mirrors the allowlist
   in firestore.rules / storage.rules (the rules are the real enforcement; this makes
   the lock itself refuse everyone else).
